@@ -2,7 +2,8 @@ const primaryCourseData = [
   ...window.primaryMathLessons,
   ...window.primaryFrenchLessons,
   ...window.primaryHistoryLessons,
-  ...window.secondaryCourseLessons
+  ...window.secondaryCourseLessons,
+  ...window.otherSecondaryLessons
 ];
 const primaryPracticeQuestions = window.primaryPracticeQuestions;
 const secondaryRevisionQuestions = window.secondaryRevisionQuestions;
@@ -45,14 +46,24 @@ if (!selectedContent || !primaryLevelNames[selectedLevel]) {
 const subjectName = {
   francais: "Français",
   mathematiques: "Mathématiques",
-  histoire: "Histoire"
+  histoire: "Histoire",
+  anglais: "Anglais",
+  svt: "SVT",
+  "physique-chimie": "Physique-chimie",
+  technologie: "Technologie",
+  geographie: "Géographie",
+  emc: "EMC",
+  ses: "SES",
+  "enseignement-scientifique": "Enseignement scientifique",
+  philosophie: "Philosophie"
 }[selectedLesson.subject];
 const title = escapeHtml(selectedContent.title);
 const summary = escapeHtml(selectedContent.summary);
 const explanation = escapeHtml(selectedContent.explanation);
 const example = escapeHtml(selectedContent.example);
 const subjectPractice = primaryPracticeQuestions[selectedLevel]?.[selectedLesson.subject]
-  ?? secondaryRevisionQuestions[selectedLevel]?.[selectedLesson.subject];
+  ?? secondaryRevisionQuestions[selectedLevel]?.[selectedLesson.subject]
+  ?? window.otherSecondaryRevisionQuestions[selectedLesson.subject];
 if (!subjectPractice || subjectPractice.length !== 5) {
   throw new Error(`Missing revision questions: ${selectedLevel}/${selectedLesson.subject}`);
 }
@@ -71,7 +82,16 @@ const quizMarkup = questions.map((item, index) => {
 const methodBySubject = {
   mathematiques: `Lis ce qu’on cherche, puis repère les nombres, les unités ou les figures utiles. Choisis une stratégie et montre les étapes de ton raisonnement. Pour vérifier, estime le résultat ou utilise une opération inverse quand c’est possible.`,
   francais: `Lis la phrase entière avant de choisir une réponse. Repère les mots importants, demande-toi quel rôle ils jouent et vérifie que ta réponse respecte le sens de la phrase. Relis-la une dernière fois pour contrôler les accords et la ponctuation.`,
-  histoire: `Replace chaque événement dans le temps : cherche les dates, les lieux et les personnes. Compare les événements du plus ancien au plus récent, puis raconte avec tes mots ce qui s’est passé et pourquoi c’est important.`
+  histoire: `Replace chaque événement dans le temps : cherche les dates, les lieux et les personnes. Compare les événements du plus ancien au plus récent, puis raconte avec tes mots ce qui s’est passé et pourquoi c’est important.`,
+  anglais: `Repère la situation et le sens des mots avant de répondre. Appuie-toi sur les indices du contexte, les verbes et les mots de liaison, puis vérifie que ta phrase correspond bien à ce que tu veux dire.`,
+  svt: `Observe les faits, repère les êtres vivants ou les organes concernés, puis relie chaque indice à une explication scientifique. Distingue ce que tu observes de ce que tu en déduis.`,
+  "physique-chimie": `Repère les grandeurs, les unités et les éléments de l’expérience. Utilise une observation ou une relation connue, puis vérifie que ton résultat est cohérent avec la situation.`,
+  technologie: `Identifie le besoin, les composants du système et leur rôle. Suis le trajet de l’information ou de l’énergie, puis vérifie que la solution répond aux contraintes.`,
+  geographie: `Repère le lieu, l’échelle et les acteurs concernés. Utilise les informations des cartes, des paysages ou des documents pour expliquer l’organisation du territoire.`,
+  emc: `Identifie les personnes, les droits et les règles concernés. Appuie ta réponse sur les principes du vivre-ensemble, le respect des libertés et des faits vérifiables.`,
+  ses: `Repère les acteurs économiques et les notions utilisées. Distingue les faits de l’explication, puis appuie ton raisonnement sur les données et le modèle étudié.`,
+  philosophie: `Définis les mots importants de la question. Examine plusieurs réponses possibles, justifie chacune par un argument et formule une conclusion nuancée.`,
+  "enseignement-scientifique": `Relie les observations aux connaissances scientifiques. Identifie les causes et les conséquences, puis vérifie si les données soutiennent l’explication proposée.`
 };
 const gradeGuidance = {
   cp: "Tu peux dire la réponse à voix haute, montrer les éléments ou dessiner pour t’aider.",
@@ -97,10 +117,10 @@ lessonPage.innerHTML = `
       <p class="eyebrow"><span class="eyebrow-dot"></span> ${primaryLevelNames[selectedLevel]} · ${subjectName}</p>
       <h1>${title}</h1>
       <p class="lesson-intro">${summary}</p>
-      <div class="lesson-tags"><span>Adapté au ${primaryLevelNames[selectedLevel]}</span><span>10 min</span><span>6 questions</span></div>
+      <div class="lesson-tags"><span>Adapté au niveau ${primaryLevelNames[selectedLevel]}</span><span>10 min</span><span>6 questions</span></div>
     </div>
     <div class="number-art">
-      <span class="number-art-label">THÈME DU PARCOURS CM2</span>
+      <span class="number-art-label">THÈME DU PARCOURS</span>
       <p><strong>${escapeHtml(selectedLesson.sourceTitle)}</strong></p>
       <p>Une notion à la fois.</p>
     </div>
@@ -131,7 +151,7 @@ lessonPage.innerHTML = `
         <p>${methodBySubject[selectedLesson.subject]}</p>
         <div class="property-list">
           <div class="property-card"><span class="example-label">ÉTAPE 1</span><strong>Je repère la notion</strong><p>Le titre de la leçon indique ce que je dois observer : ${title.toLowerCase()}.</p></div>
-          <div class="property-card"><span class="example-label">ÉTAPE 2</span><strong>Je vérifie mon raisonnement</strong><p>${gradeGuidance[selectedLevel]}</p></div>
+          <div class="property-card"><span class="example-label">ÉTAPE 2</span><strong>Je vérifie mon raisonnement</strong><p>${gradeGuidance[selectedLevel] || "Justifie ta réponse à partir d’une observation, d’un document ou d’une notion étudiée."}</p></div>
         </div>
       </section>
       <section class="lesson-section" id="entrainement">
@@ -143,7 +163,7 @@ lessonPage.innerHTML = `
       <section class="lesson-section exercises" id="exercices">
         <p class="section-number">05 <span>À TOI DE JOUER</span></p>
         <h2>Vérifie ce que tu as compris</h2>
-        <p>Réponds aux six questions : la première porte sur cette leçon, les cinq suivantes te font aussi réviser les notions importantes de ${subjectName.toLowerCase()} en ${primaryLevelNames[selectedLevel]}.</p>
+        <p>Réponds aux six questions : la première porte sur cette leçon, les cinq suivantes te font aussi réviser d’autres notions importantes de cette matière.</p>
         <form id="quiz">
           ${quizMarkup}
           <button class="button button-primary check-button" type="submit">Vérifier mes réponses →</button>
