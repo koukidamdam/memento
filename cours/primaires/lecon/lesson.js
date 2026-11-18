@@ -3,7 +3,8 @@ const primaryCourseData = [
   ...window.primaryFrenchLessons,
   ...window.primaryHistoryLessons,
   ...window.secondaryCourseLessons,
-  ...window.otherSecondaryLessons
+  ...window.otherSecondaryLessons,
+  ...window.extraSecondaryLessons
 ];
 const primaryPracticeQuestions = window.primaryPracticeQuestions;
 const secondaryRevisionQuestions = window.secondaryRevisionQuestions;

@@ -17,7 +17,8 @@
     ...window.primaryFrenchLessons,
     ...window.primaryHistoryLessons,
     ...window.secondaryCourseLessons,
-    ...window.otherSecondaryLessons
+    ...window.otherSecondaryLessons,
+    ...window.extraSecondaryLessons
   ];
   const courseList = document.querySelector("#course-list");
   const emptyState = document.querySelector("#empty-state");
