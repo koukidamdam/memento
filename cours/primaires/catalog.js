@@ -16,8 +16,7 @@
     ...window.primaryMathLessons,
     ...window.primaryFrenchLessons,
     ...window.primaryHistoryLessons,
-    ...window.secondaryCourseLessons,
-    ...window.otherSecondaryLessons
+    ...window.secondaryCourseLessons
   ];
   const courseList = document.querySelector("#course-list");
   const emptyState = document.querySelector("#empty-state");
@@ -50,16 +49,7 @@
       const subjectName = {
         francais: "Français",
         mathematiques: "Mathématiques",
-        histoire: "Histoire",
-        anglais: "Anglais",
-        svt: "SVT",
-        "physique-chimie": "Physique-chimie",
-        technologie: "Technologie",
-        geographie: "Géographie",
-        emc: "EMC",
-        ses: "SES",
-        "enseignement-scientifique": "Enseignement scientifique",
-        philosophie: "Philosophie"
+        histoire: "Histoire"
       }[lesson.subject];
       category.textContent = `${levelName} / ${subjectName}`;
       const title = document.createElement("h3");
