@@ -4,7 +4,8 @@ const primaryCourseData = [
   ...window.primaryHistoryLessons,
   ...window.secondaryCourseLessons,
   ...window.otherSecondaryLessons,
-  ...window.extraSecondaryLessons
+  ...window.extraSecondaryLessons,
+  ...window.minimumSupplementLessons
 ];
 const primaryPracticeQuestions = window.primaryPracticeQuestions;
 const secondaryRevisionQuestions = window.secondaryRevisionQuestions;
@@ -13,6 +14,7 @@ const primaryLevelNames = {
   ce1: "CE1",
   ce2: "CE2",
   cm1: "CM1",
+  cm2: "CM2",
   ...window.secondaryLevelNames
 };
 const courseParameters = new URLSearchParams(window.location.search);
@@ -64,7 +66,8 @@ const explanation = escapeHtml(selectedContent.explanation);
 const example = escapeHtml(selectedContent.example);
 const subjectPractice = primaryPracticeQuestions[selectedLevel]?.[selectedLesson.subject]
   ?? secondaryRevisionQuestions[selectedLevel]?.[selectedLesson.subject]
-  ?? window.otherSecondaryRevisionQuestions[selectedLesson.subject];
+  ?? window.otherSecondaryRevisionQuestions[selectedLesson.subject]
+  ?? window.minimumSupplementRevisionQuestions[selectedLesson.subject];
 if (!subjectPractice || subjectPractice.length !== 5) {
   throw new Error(`Missing revision questions: ${selectedLevel}/${selectedLesson.subject}`);
 }

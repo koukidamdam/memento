@@ -4,6 +4,7 @@
     ["ce1", "CE1"],
     ["ce2", "CE2"],
     ["cm1", "CM1"],
+    ["cm2", "CM2"],
     ["6e", "6e"],
     ["5e", "5e"],
     ["4e", "4e"],
@@ -18,7 +19,8 @@
     ...window.primaryHistoryLessons,
     ...window.secondaryCourseLessons,
     ...window.otherSecondaryLessons,
-    ...window.extraSecondaryLessons
+    ...window.extraSecondaryLessons,
+    ...window.minimumSupplementLessons
   ];
   const courseList = document.querySelector("#course-list");
   const emptyState = document.querySelector("#empty-state");
