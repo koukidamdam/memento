@@ -20,7 +20,8 @@
     ...window.secondaryCourseLessons,
     ...window.otherSecondaryLessons,
     ...window.extraSecondaryLessons,
-    ...window.minimumSupplementLessons
+    ...window.minimumSupplementLessons,
+    ...window.additionalCourseLessons
   ];
   const courseList = document.querySelector("#course-list");
   const emptyState = document.querySelector("#empty-state");

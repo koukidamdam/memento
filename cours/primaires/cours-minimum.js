@@ -180,6 +180,81 @@ const supplementaryTopicBanks = {
   ]
 };
 
+const additionalPrimaryTopicBanks = {
+  mathematiques: [
+    { id: "probleme-etapes", title: "Résoudre un problème en plusieurs étapes", summary: "Repérer les informations utiles et choisir les opérations nécessaires.", explanation: "Pour résoudre un problème, lis la question, repère les nombres utiles et choisis une opération. Vérifie ensuite que ta réponse correspond bien à la situation.", example: "Une boîte contient 8 crayons. On ajoute 5 crayons dans chacune de 2 boîtes : 8 + 5 + 5 = 18 crayons.", question: "Lina a 6 billes puis en gagne 4. Combien en a-t-elle ?", options: ["10", "2", "24"], answer: 0 },
+    { id: "unites-mesure", title: "Choisir une unité de mesure", summary: "Associer une grandeur à une unité adaptée.", explanation: "On mesure une longueur, une masse ou une durée avec des unités différentes. Choisir la bonne unité aide à comprendre et comparer les résultats.", example: "La longueur d’un crayon se mesure en centimètres, tandis qu’un trajet peut se mesurer en kilomètres.", question: "Quelle unité convient pour mesurer la longueur d’un cahier ?", options: ["Le centimètre", "Le kilogramme", "La minute"], answer: 0 },
+    { id: "figures-planes", title: "Reconnaître les figures planes", summary: "Observer les côtés et les sommets pour nommer une figure.", explanation: "Les figures planes se reconnaissent grâce à leurs côtés et à leurs sommets. Un triangle a trois côtés et un rectangle a quatre angles droits.", example: "Une figure fermée avec trois côtés est un triangle.", question: "Combien de côtés possède un triangle ?", options: ["3", "4", "5"], answer: 0 },
+    { id: "lire-tableau", title: "Lire un tableau de données", summary: "Trouver et comparer des informations présentées dans un tableau.", explanation: "Un tableau organise les informations en lignes et en colonnes. Lis les titres avant de repérer la case qui répond à la question.", example: "Dans un tableau de températures, la ligne indique le jour et la colonne la valeur mesurée.", question: "Que faut-il regarder pour comprendre une colonne ?", options: ["Son titre", "Sa couleur seulement", "La dernière page du cahier"], answer: 0 },
+    { id: "reperage-espace", title: "Se repérer dans l’espace", summary: "Décrire un déplacement à l’aide de repères et de directions.", explanation: "Pour décrire un déplacement, utilise un point de départ, une direction et des repères. Des mots comme devant, derrière, à gauche ou à droite rendent le trajet compréhensible.", example: "Depuis la porte, avance jusqu’au tableau puis tourne à gauche.", question: "Quel mot indique une direction ?", options: ["À gauche", "Demain", "Kilogramme"], answer: 0 }
+  ],
+  francais: [
+    { id: "sujet-verbe", title: "Repérer le sujet et le verbe", summary: "Identifier qui fait l’action et le verbe de la phrase.", explanation: "Le verbe indique souvent une action ou un état. Le sujet précise de qui ou de quoi on parle et commande généralement l’accord du verbe.", example: "Dans « Les enfants jouent », « les enfants » est le sujet et « jouent » est le verbe.", question: "Quel est le verbe dans « Le chat dort » ?", options: ["dort", "chat", "Le"], answer: 0 },
+    { id: "phrase-ponctuation", title: "Construire une phrase correcte", summary: "Organiser les mots et utiliser la ponctuation adaptée.", explanation: "Une phrase commence par une majuscule et se termine par un signe de ponctuation. Les mots doivent être placés dans un ordre qui permet de comprendre l’idée.", example: "« Le chien court dans le jardin. » est une phrase complète.", question: "Par quel signe se termine cette question : « Où vas-tu » ?", options: ["Un point d’interrogation", "Une virgule", "Un point d’exclamation obligatoire"], answer: 0 },
+    { id: "comprendre-texte", title: "Comprendre un texte", summary: "Repérer le sujet, les personnages et les informations importantes.", explanation: "Pour comprendre un texte, lis-le attentivement et repère qui agit, où et quand. Les mots du texte permettent de justifier une réponse.", example: "Si le texte dit que Sami prend son parapluie avant de sortir, on peut comprendre qu’il prévoit de la pluie.", question: "Où faut-il chercher les indices pour répondre à une question sur un texte ?", options: ["Dans le texte", "Dans un nombre choisi au hasard", "Dans le titre d’un autre livre"], answer: 0 },
+    { id: "ordonner-recits", title: "Remettre les événements dans l’ordre", summary: "Suivre les actions pour raconter une histoire clairement.", explanation: "Les mots « d’abord », « ensuite » et « enfin » aident à organiser les événements. Respecter leur ordre permet de comprendre l’histoire.", example: "D’abord, Noé prépare son sac ; ensuite, il part à l’école.", question: "Quel mot peut annoncer la dernière étape d’un récit ?", options: ["Enfin", "Avant", "Jamais"], answer: 0 },
+    { id: "ecrire-paragraphe", title: "Écrire un paragraphe cohérent", summary: "Relier plusieurs phrases autour d’une même idée.", explanation: "Un paragraphe développe une idée principale. Des phrases bien ordonnées et des connecteurs simples aident le lecteur à suivre le texte.", example: "« Il pleut. Alors, nous prenons un parapluie. » relie deux idées.", question: "À quoi sert un connecteur comme « ensuite » ?", options: ["À relier et ordonner les idées", "À remplacer tous les noms", "À terminer chaque mot"], answer: 0 }
+  ],
+  histoire: [
+    { id: "documents-histoire", title: "Comprendre un document historique", summary: "Observer un document et chercher ce qu’il nous apprend sur le passé.", explanation: "Une image, un objet ou un écrit peut renseigner sur une époque. Il faut observer le document et se demander qui l’a produit et ce qu’il montre.", example: "Une photographie ancienne peut donner des indices sur les vêtements et les rues.", question: "Que peut nous apprendre une photographie ancienne ?", options: ["Des informations sur une époque", "La météo de demain avec certitude", "Le résultat d’un calcul"], answer: 0 },
+    { id: "vie-autrefois", title: "Comparer la vie autrefois et aujourd’hui", summary: "Repérer ce qui a changé et ce qui est resté semblable.", explanation: "Comparer deux époques permet de repérer des changements dans les objets, les déplacements ou les habitudes. Certaines activités et certains besoins restent présents.", example: "Les moyens de transport ont changé, mais les personnes se déplacent toujours pour aller travailler ou étudier.", question: "Que cherche-t-on en comparant deux époques ?", options: ["Des changements et des continuités", "À effacer toutes les dates", "À mélanger les événements"], answer: 0 },
+    { id: "patrimoine-local", title: "Découvrir le patrimoine local", summary: "Observer les traces du passé présentes près de chez soi.", explanation: "Un monument, un bâtiment ou un objet conservé peut faire partie du patrimoine. L’étudier aide à comprendre l’histoire d’un lieu et de ses habitants.", example: "Une ancienne gare peut témoigner du développement des transports dans une ville.", question: "Qu’est-ce qui peut faire partie du patrimoine d’une ville ?", options: ["Un monument ancien", "Un objet sans lien avec le lieu", "Une prévision météo"], answer: 0 },
+    { id: "temoignages-histoire", title: "Utiliser un témoignage pour connaître le passé", summary: "Écouter un récit et le comparer à d’autres traces.", explanation: "Un témoignage raconte ce qu’une personne a vécu ou observé. Il apporte un point de vue qu’on peut comparer à d’autres documents.", example: "Le récit d’un grand-parent peut être confronté à une photographie ou à un journal ancien.", question: "Pourquoi comparer un témoignage avec d’autres documents ?", options: ["Pour mieux vérifier et compléter les informations", "Pour supprimer le point de vue du témoin", "Pour éviter de poser des questions"], answer: 0 },
+    { id: "changement-continuite", title: "Repérer changements et continuités", summary: "Décrire ce qui évolue et ce qui demeure au fil du temps.", explanation: "Dans l’histoire, certains aspects de la vie changent tandis que d’autres continuent. Comparer des exemples aide à expliquer ces évolutions.", example: "Les écoles ont changé de matériel, mais les élèves continuent d’apprendre à lire et à écrire.", question: "Une continuité, c’est un élément qui…", options: ["Demeure présent au fil du temps", "Disparaît toujours immédiatement", "N’a jamais existé"], answer: 0 }
+  ]
+};
+
+const additionalSecondaryTopicBanks = {
+  mathematiques: [
+    { id: "nombres-relatifs", title: "Comparer des nombres relatifs", summary: "Situer et comparer des nombres positifs et négatifs.", explanation: "Les nombres relatifs se placent sur une droite graduée. Un nombre situé plus à droite est plus grand ; parmi deux nombres négatifs, celui qui est le plus proche de zéro est le plus grand.", example: "-2 est supérieur à -5 car -2 est situé plus à droite.", question: "Quel nombre est le plus grand : -3 ou -7 ?", options: ["-3", "-7", "Ils sont égaux"], answer: 0 },
+    { id: "priorites-calcul", title: "Respecter les priorités opératoires", summary: "Effectuer les calculs dans le bon ordre.", explanation: "Dans une expression, on calcule d’abord les parenthèses, puis les multiplications et divisions, et enfin les additions et soustractions.", example: "3 + 2 × 4 = 3 + 8 = 11.", question: "Combien vaut 5 + 2 × 3 ?", options: ["11", "21", "13"], answer: 0 }
+  ],
+  francais: [
+    { id: "accord-groupe-nominal", title: "Accorder les mots dans le groupe nominal", summary: "Faire accorder le déterminant, le nom et l’adjectif.", explanation: "Dans un groupe nominal, le déterminant et l’adjectif s’accordent généralement en genre et en nombre avec le nom.", example: "« Des fleurs rouges » : le nom et l’adjectif sont au féminin pluriel.", question: "Quelle forme complète « des maisons ___ » ?", options: ["anciennes", "ancien", "ancienne"], answer: 0 },
+    { id: "point-vue-recit", title: "Identifier le point de vue dans un récit", summary: "Observer qui raconte et quelles informations sont accessibles.", explanation: "Le narrateur peut raconter à la première personne ou à la troisième personne. Le point de vue détermine les informations et les pensées auxquelles le lecteur a accès.", example: "« Je ne savais pas où aller » donne accès aux pensées du personnage qui raconte.", question: "Quel indice montre que le récit est raconté à la première personne ?", options: ["L’emploi de « je »", "L’emploi de « ils » seulement", "L’absence de verbe"], answer: 0 }
+  ],
+  histoire: [
+    { id: "croiser-sources", title: "Croiser plusieurs sources historiques", summary: "Comparer des documents pour vérifier une information.", explanation: "Chaque source présente un point de vue et des informations limitées. Les comparer permet de repérer les accords, les différences et les éléments à vérifier.", example: "Une lettre et une photographie peuvent éclairer différemment un même événement.", question: "Pourquoi confronter plusieurs sources ?", options: ["Pour vérifier et compléter les informations", "Pour choisir la plus récente sans la lire", "Pour éviter toute analyse"], answer: 0 },
+    { id: "causes-consequences", title: "Relier causes et conséquences en histoire", summary: "Expliquer pourquoi un événement arrive et ce qu’il change.", explanation: "Un événement historique peut avoir plusieurs causes et produire plusieurs conséquences. Les relier aide à construire une explication plutôt qu’une simple liste de dates.", example: "Une innovation peut transformer les métiers et les déplacements.", question: "Que cherche-t-on lorsqu’on étudie les conséquences d’un événement ?", options: ["Les changements qu’il entraîne", "La couleur du document", "La date d’un autre événement au hasard"], answer: 0 }
+  ],
+  anglais: [
+    { id: "can-cant", title: "Exprimer une capacité avec « can »", summary: "Dire ce qu’une personne sait ou ne sait pas faire.", explanation: "Can est suivi de la base verbale pour exprimer une capacité. À la forme négative, on utilise cannot ou can't.", example: "She can swim, but she can't drive.", question: "Complète : « They ___ play the guitar. »", options: ["can", "cans", "are can"], answer: 0 },
+    { id: "be-going-to", title: "Parler d’un projet avec « be going to »", summary: "Présenter une intention ou un projet futur.", explanation: "Be going to se construit avec le verbe be, puis going to et la base verbale. La forme de be change selon le sujet.", example: "We are going to visit a museum.", question: "Complète : « He ___ going to travel. »", options: ["is", "are", "am"], answer: 0 }
+  ],
+  svt: [
+    { id: "milieux-interactions", title: "Étudier les interactions dans un milieu", summary: "Relier les êtres vivants entre eux et à leur environnement.", explanation: "Dans un milieu, les organismes interagissent entre eux et avec les conditions physiques. La modification d’un élément peut avoir des effets sur plusieurs espèces.", example: "La disparition d’une plante peut réduire la nourriture disponible pour certains animaux.", question: "Que peut provoquer la disparition d’une espèce dans un milieu ?", options: ["Des changements dans les relations entre organismes", "La disparition instantanée de toutes les roches", "Aucun effet possible"], answer: 0 },
+    { id: "prevention-sante", title: "Relier comportements et santé", summary: "Comprendre le rôle de la prévention et des habitudes de vie.", explanation: "La santé dépend de plusieurs facteurs. Des informations fiables et des mesures de prévention aident à réduire certains risques sans garantir qu’aucune maladie n’arrive.", example: "Se laver les mains contribue à limiter la transmission de certains microbes.", question: "Quel geste aide à limiter la transmission de certains microbes ?", options: ["Se laver les mains", "Partager une serviette sale", "Éviter toute aération"], answer: 0 }
+  ],
+  "physique-chimie": [
+    { id: "son-propagation", title: "Comprendre la propagation du son", summary: "Relier la production d’un son aux vibrations d’un milieu.", explanation: "Un son est produit par une vibration et se propage dans un milieu matériel comme l’air, l’eau ou un solide. Il ne se propage pas dans le vide.", example: "Une corde de guitare vibre et met l’air voisin en vibration.", question: "Dans quel milieu le son peut-il se propager ?", options: ["Dans l’air", "Dans le vide", "Dans aucun milieu matériel"], answer: 0 },
+    { id: "lumiere-ombres", title: "Expliquer la formation d’une ombre", summary: "Utiliser la propagation de la lumière pour comprendre une ombre.", explanation: "La lumière se propage en ligne droite dans un milieu transparent et homogène. Un objet opaque peut bloquer une partie de la lumière et former une ombre.", example: "Une lampe placée derrière une figurine projette son ombre sur un mur.", question: "Quel objet peut former une ombre nette en bloquant la lumière ?", options: ["Un objet opaque", "Un objet parfaitement transparent", "Une source éteinte seulement"], answer: 0 }
+  ],
+  technologie: [
+    { id: "concevoir-prototype", title: "Concevoir et tester un prototype", summary: "Imaginer une solution puis vérifier si elle répond au besoin.", explanation: "Un prototype permet de tester une idée avant de fabriquer la solution finale. Les essais servent à repérer les défauts et à améliorer le projet.", example: "Un modèle en carton peut aider à vérifier la taille d’un rangement.", question: "À quoi sert un prototype ?", options: ["À tester et améliorer une solution", "À empêcher toute modification", "À remplacer le besoin de l’utilisateur"], answer: 0 },
+    { id: "cycle-vie-objet", title: "Étudier le cycle de vie d’un objet", summary: "Repérer les étapes de fabrication, d’usage et de fin de vie.", explanation: "Un objet mobilise des matières et de l’énergie lors de sa fabrication, de son transport et de son usage. Sa réparation ou son recyclage peut limiter certains impacts.", example: "Réparer un appareil peut éviter de remplacer tout l’objet.", question: "Quelle action peut prolonger la durée d’usage d’un objet ?", options: ["Le réparer", "Le jeter dès qu’il est poussiéreux", "Le remplacer sans vérifier la panne"], answer: 0 }
+  ],
+  geographie: [
+    { id: "carte-legende", title: "Lire une carte et sa légende", summary: "Utiliser le titre, l’échelle et les figurés pour comprendre une carte.", explanation: "Le titre indique le sujet d’une carte et la légende explique les couleurs et les symboles. L’échelle aide à relier la distance représentée à la distance réelle.", example: "Un figuré bleu peut représenter un fleuve si la légende l’indique.", question: "À quoi sert principalement la légende d’une carte ?", options: ["À expliquer les figurés", "À donner la météo de demain", "À remplacer le titre"], answer: 0 },
+    { id: "amenager-territoire", title: "Comprendre l’aménagement d’un territoire", summary: "Relier les équipements aux besoins des habitants.", explanation: "Les aménagements, comme les routes, les écoles ou les transports, répondent à des besoins et transforment un territoire. Ils peuvent aussi avoir des effets sur les habitants et l’environnement.", example: "Une nouvelle ligne de bus peut faciliter l’accès à un établissement scolaire.", question: "Quel est un exemple d’aménagement ?", options: ["Une ligne de transport", "Une frontière naturelle sans équipement", "Une prévision de pluie"], answer: 0 }
+  ],
+  emc: [
+    { id: "decision-collective", title: "Prendre une décision collective", summary: "Écouter les propositions et choisir une solution commune.", explanation: "Une décision collective se prépare en échangeant des arguments et en respectant des règles de discussion. La méthode de décision doit être connue par les participants.", example: "Une classe peut comparer plusieurs propositions avant de voter.", question: "Que faut-il faire avant un vote collectif ?", options: ["Écouter et examiner les propositions", "Empêcher les autres de parler", "Changer les règles en secret"], answer: 0 },
+    { id: "citoyennete-numerique", title: "Agir de façon responsable en ligne", summary: "Respecter les personnes et vérifier les informations partagées.", explanation: "La citoyenneté numérique consiste notamment à protéger ses données, respecter les autres et vérifier une information avant de la diffuser.", example: "Demander l’accord d’une personne avant de publier sa photo protège sa vie privée.", question: "Quel geste respecte la vie privée d’une personne ?", options: ["Demander son accord avant de publier sa photo", "Partager son adresse sans lui demander", "Diffuser ses messages privés"], answer: 0 }
+  ],
+  ses: [
+    { id: "budget-menage", title: "Comprendre le budget d’un ménage", summary: "Comparer les ressources et les dépenses pour faire des choix.", explanation: "Un budget présente des ressources et des dépenses sur une période. Les ménages doivent arbitrer entre plusieurs usages de leurs ressources.", example: "Après les dépenses indispensables, une famille peut choisir d’épargner ou de financer un loisir.", question: "Que compare un budget ?", options: ["Les ressources et les dépenses", "Les températures et les distances", "Les votes et les lois"], answer: 0 },
+    { id: "prix-choix", title: "Comprendre les choix des consommateurs", summary: "Relier les besoins, les prix et les décisions d’achat.", explanation: "Un consommateur choisit parmi des biens et des services selon ses besoins, son budget et les prix. Une hausse de prix peut conduire à modifier ses achats.", example: "Si le prix d’un produit augmente, un acheteur peut choisir un produit de remplacement.", question: "Quel élément peut influencer un choix d’achat ?", options: ["Le prix du produit", "La date de naissance du vendeur uniquement", "La couleur d’une carte sans rapport"], answer: 0 }
+  ],
+  "enseignement-scientifique": [
+    { id: "formes-energie", title: "Reconnaître différentes formes d’énergie", summary: "Identifier les transformations et transferts d’énergie.", explanation: "L’énergie peut être associée au mouvement, à la chaleur, à la lumière ou à l’électricité. Elle se transfère ou se transforme, mais ne se crée pas à partir de rien.", example: "Une lampe transforme une partie de l’énergie électrique en lumière et en chaleur.", question: "Quelle transformation réalise principalement une lampe allumée ?", options: ["Électricité vers lumière et chaleur", "Matière vers son sans énergie", "Lumière vers matière créée"], answer: 0 },
+    { id: "correlation-causalite", title: "Distinguer corrélation et causalité", summary: "Éviter de confondre deux phénomènes associés avec une cause démontrée.", explanation: "Deux phénomènes peuvent varier ensemble sans que l’un provoque l’autre. Pour établir une causalité, il faut examiner les mécanismes et les autres explications possibles.", example: "Une hausse simultanée de deux mesures ne prouve pas à elle seule un lien de cause à effet.", question: "Que prouve à elle seule une corrélation ?", options: ["Que deux phénomènes varient ensemble, pas nécessairement qu’ils sont liés par une cause", "Que l’un provoque toujours l’autre", "Qu’aucune mesure n’a été faite"], answer: 0 }
+  ],
+  philosophie: [
+    { id: "langage-pensee", title: "Interroger les liens entre langage et pensée", summary: "Réfléchir à la façon dont les mots expriment et organisent les idées.", explanation: "Le langage permet de communiquer et de formuler des pensées. Les mots peuvent aider à préciser une idée, mais ils ne décrivent pas toujours toute l’expérience.", example: "Deux personnes peuvent utiliser le même mot tout en lui donnant des nuances différentes.", question: "À quoi sert notamment le langage ?", options: ["À exprimer et partager des idées", "À supprimer toute pensée", "À garantir que chacun comprend exactement la même chose"], answer: 0 },
+    { id: "art-interpretation", title: "Interpréter une œuvre d’art", summary: "Distinguer ce que l’on observe et les interprétations possibles.", explanation: "Décrire une œuvre consiste à relever des éléments visibles ou audibles. L’interpréter demande ensuite de proposer une signification et de justifier cette lecture.", example: "On peut décrire les couleurs d’un tableau avant d’expliquer l’impression qu’elles produisent.", question: "Que faut-il faire pour justifier une interprétation ?", options: ["S’appuyer sur des éléments de l’œuvre", "Donner une réponse sans observation", "Répéter le titre uniquement"], answer: 0 }
+  ]
+};
+
 const courseLevelGuidance = {
   cp: "Observe les éléments, puis explique la notion avec tes mots.",
   ce1: "Repère les indices importants et justifie avec un exemple simple.",
@@ -209,6 +284,67 @@ const targetSubjectsByLevel = {
   premiere: ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "geographie", "ses", "enseignement-scientifique"],
   terminale: ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "geographie", "ses", "enseignement-scientifique", "philosophie"]
 };
+
+const additionalSubjectsByLevel = {
+  ...targetSubjectsByLevel,
+  cp: ["mathematiques", "francais", "histoire"],
+  ce1: ["mathematiques", "francais", "histoire"],
+  ce2: ["mathematiques", "francais", "histoire"],
+  cm1: ["mathematiques", "francais", "histoire"],
+  cm2: ["mathematiques", "francais", "histoire"]
+};
+const additionalCourseLessons = [];
+const additionalCourseSubjectIcons = {
+  mathematiques: "123",
+  francais: "Aa",
+  histoire: "H",
+  anglais: "EN",
+  svt: "SVT",
+  "physique-chimie": "PC",
+  technologie: "TECH",
+  geographie: "GEO",
+  emc: "EMC",
+  ses: "SES",
+  philosophie: "PHILO",
+  "enseignement-scientifique": "SCI"
+};
+const primaryLevels = new Set(["cp", "ce1", "ce2", "cm1", "cm2"]);
+
+Object.entries(additionalSubjectsByLevel).forEach(([level, subjects], levelIndex) => {
+  const courseCounts = subjects.map(() => Math.floor(15 / subjects.length));
+  const remainder = 15 % subjects.length;
+  for (let index = 0; index < remainder; index++) {
+    courseCounts[(levelIndex + index) % subjects.length]++;
+  }
+
+  subjects.forEach((subject, subjectIndex) => {
+    const topicBank = primaryLevels.has(level)
+      ? additionalPrimaryTopicBanks[subject]
+      : additionalSecondaryTopicBanks[subject];
+    const courseCount = courseCounts[subjectIndex];
+    if (!topicBank || topicBank.length < courseCount) {
+      throw new Error(`Not enough additional course topics: ${level}/${subject}`);
+    }
+
+    topicBank.slice(0, courseCount).forEach((topic) => {
+      const content = {
+        ...topic,
+        explanation: `${topic.explanation} ${courseLevelGuidance[level]}`,
+        sourceTitle: topic.title
+      };
+      additionalCourseLessons.push({
+        id: `additional-${level}-${subject}-${topic.id}`,
+        subject,
+        icon: additionalCourseSubjectIcons[subject] || "SCI",
+        sourceTitle: topic.title,
+        levels: { [level]: content },
+        level
+      });
+    });
+  });
+});
+
+window.additionalCourseLessons = additionalCourseLessons;
 
 const existingSecondaryLessons = [
   ...window.primaryMathLessons,
@@ -273,6 +409,20 @@ for (const [level, subjects] of Object.entries(targetSubjectsByLevel)) {
 
 window.minimumSupplementLessons = addedSecondaryLessons;
 window.minimumSupplementRevisionQuestions = {
+  mathematiques: [
+    { question: "Combien font 18 + 7 ?", options: ["25", "24", "26"], answer: 0 },
+    { question: "Quelle opération peut vérifier une multiplication ?", options: ["La division", "La soustraction seulement", "La comparaison"], answer: 0 },
+    { question: "Quelle est l’aire d’un rectangle de 4 cm sur 3 cm ?", options: ["12 cm²", "7 cm", "14 cm²"], answer: 0 },
+    { question: "Quel nombre est le plus grand : 0,7 ou 0,65 ?", options: ["0,7", "0,65", "Ils sont égaux"], answer: 0 },
+    { question: "Quel instrument sert à mesurer une longueur ?", options: ["Une règle", "Une balance", "Un thermomètre"], answer: 0 }
+  ],
+  francais: [
+    { question: "Dans « Les élèves lisent », quel est le sujet ?", options: ["Les élèves", "lisent", "Les"], answer: 0 },
+    { question: "Quel signe termine généralement une question ?", options: ["Le point d’interrogation", "La virgule", "Le point-virgule"], answer: 0 },
+    { question: "Quel est le verbe dans « Nous écrivons une histoire » ?", options: ["écrivons", "histoire", "une"], answer: 0 },
+    { question: "Quel mot est un adjectif dans « une grande maison » ?", options: ["grande", "une", "maison"], answer: 0 },
+    { question: "Quel mot complète correctement « Elles ___ dans la cour » ?", options: ["jouent", "joue", "jouons"], answer: 0 }
+  ],
   histoire: [
     { question: "Quel outil permet de placer des événements dans l’ordre du temps ?", options: ["Une frise chronologique", "Une balance", "Un thermomètre"], answer: 0 },
     { question: "Quel spécialiste étudie les traces matérielles du passé ?", options: ["L’archéologue", "Le météorologue", "Le navigateur"], answer: 0 },
