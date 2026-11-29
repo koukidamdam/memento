@@ -96,6 +96,11 @@
 .question legend > span { width: 23px; height: 23px; margin-right: 5px; display: inline-grid; place-items: center; border-radius: 50%; color: var(--green); background: #e8eee6; font-size: 0.68rem; }
 .answer-option { width: fit-content; margin: 5px 0 5px 28px; display: flex; align-items: center; gap: 8px; color: #5f625b; font-size: 0.76rem; cursor: pointer; }
 .answer-option input { accent-color: var(--green); }
+.geometry-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.geometry-option { width: auto; min-width: 0; min-height: 112px; margin: 0; padding: 10px 6px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; justify-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); text-align: center; }
+.geometry-option .geometry-figure { width: 58px; height: 58px; grid-column: 1 / -1; fill: #e8eee6; stroke: var(--green-dark); stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+.geometry-option input { margin: 0; }
+.geometry-option span { align-self: center; }
 .question select { min-height: 28px; padding: 2px 5px; border: 1px solid var(--line); border-radius: 3px; background: white; font: inherit; }
 .check-button { min-height: 42px; margin-top: 7px; border: 0; cursor: pointer; }
 .quiz-feedback { min-height: 1.3em; margin: 13px 0 0; color: var(--green-dark); font-size: 0.79rem; font-weight: 700; }
@@ -124,5 +129,8 @@
   .number-art { max-width: 320px; margin: 0 auto 5px; }
   .lesson-section h2 { font-size: 1.45rem; }
   .exercises { padding: 18px !important; }
+  .geometry-choices { gap: 6px; }
+  .geometry-option { padding: 8px 3px; font-size: 0.68rem; }
+  .geometry-option .geometry-figure { width: 48px; height: 48px; }
   .next-course > span { display: none; }
 }
