@@ -6,7 +6,8 @@ const primaryCourseData = [
   ...window.otherSecondaryLessons,
   ...window.extraSecondaryLessons,
   ...window.minimumSupplementLessons,
-  ...window.additionalCourseLessons
+  ...window.additionalCourseLessons,
+  ...window.fivePerSubjectCourseLessons
 ];
 const primaryPracticeQuestions = window.primaryPracticeQuestions;
 const secondaryRevisionQuestions = window.secondaryRevisionQuestions;
