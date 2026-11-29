@@ -15,6 +15,24 @@ const primaryHistoryTopics = [
   { id: "revolution-francaise", title: "La Révolution française de 1789", summary: "Repérer un changement majeur de l’histoire de France.", explanation: "En 1789, une révolution transforme profondément le pouvoir et la société en France. Les habitants réclament des changements et de nouveaux droits.", example: "La prise de la Bastille a lieu le 14 juillet 1789.", question: "En quelle année commence la Révolution française ?", options: ["1789", "1804", "1914"], answer: 0 }
 ];
 
+const primaryEnglishTopics = [
+  { id: "saluer-anglais", title: "Saluer et prendre congé en anglais", summary: "Utiliser quelques formules simples pour dire bonjour et au revoir.", explanation: "Hello et good morning servent à saluer. Goodbye permet de prendre congé ; le choix dépend du moment et de la situation.", example: "Hello! Goodbye!", question: "Que signifie « Hello » ?", options: ["Bonjour", "Merci", "Au revoir"], answer: 0 },
+  { id: "se-presenter-anglais", title: "Se présenter en anglais", summary: "Dire son prénom avec une phrase courte.", explanation: "Pour donner son prénom, on peut dire « My name is… » ou « I am… ». Écoute les mots et répète la phrase pour t’entraîner.", example: "My name is Emma.", question: "Comment dit-on « Je m’appelle Tom » ?", options: ["My name is Tom.", "Good night, Tom.", "I like Tom."], answer: 0 },
+  { id: "nombres-anglais", title: "Compter de 1 à 10 en anglais", summary: "Reconnaître et prononcer les nombres les plus fréquents.", explanation: "Les nombres anglais servent à compter et à donner des quantités. Répéter la suite aide à mémoriser leur prononciation.", example: "One, two, three, four.", question: "Quel nombre signifie « five » ?", options: ["Cinq", "Deux", "Huit"], answer: 0 },
+  { id: "couleurs-anglais", title: "Nommer les couleurs en anglais", summary: "Associer quelques couleurs courantes à leur mot anglais.", explanation: "Les couleurs permettent de décrire un objet. En anglais, red signifie rouge, blue signifie bleu et green signifie vert.", example: "A red ball is une balle rouge.", question: "Que signifie « blue » ?", options: ["Bleu", "Rouge", "Vert"], answer: 0 },
+  { id: "objets-classe-anglais", title: "Nommer les objets de la classe en anglais", summary: "Reconnaître quelques mots utiles pour parler du matériel scolaire.", explanation: "Le vocabulaire de la classe sert à comprendre des consignes et à nommer des objets. Book signifie livre et pencil signifie crayon.", example: "This is my book.", question: "Que signifie « pencil » ?", options: ["Crayon", "Chaise", "Fenêtre"], answer: 0 },
+  { id: "famille-anglais", title: "Parler de sa famille en anglais", summary: "Découvrir quelques mots pour nommer les membres de la famille.", explanation: "Les mots family, mother, father, sister et brother permettent de parler simplement de sa famille.", example: "My sister is kind.", question: "Que signifie « mother » ?", options: ["Mère", "Frère", "Ami"], answer: 0 },
+  { id: "jours-semaine-anglais", title: "Dire les jours de la semaine en anglais", summary: "Reconnaître les noms anglais des jours.", explanation: "Les jours de la semaine s’écrivent avec une majuscule en anglais. Monday signifie lundi et Friday signifie vendredi.", example: "Today is Monday.", question: "Quel jour signifie « Friday » ?", options: ["Vendredi", "Mardi", "Dimanche"], answer: 0 },
+  { id: "meteo-anglais", title: "Parler du temps qu’il fait en anglais", summary: "Utiliser des mots simples pour décrire la météo.", explanation: "Sunny signifie ensoleillé, rainy signifie pluvieux et cloudy signifie nuageux. Ces mots aident à décrire le temps qu’il fait.", example: "It is sunny today.", question: "Que signifie « rainy » ?", options: ["Pluvieux", "Ensoleillé", "Venteux"], answer: 0 },
+  { id: "animaux-anglais", title: "Nommer des animaux en anglais", summary: "Apprendre quelques noms d’animaux fréquents.", explanation: "Les noms d’animaux permettent de décrire une image ou de parler de ses préférences. Cat signifie chat et dog signifie chien.", example: "The dog is in the garden.", question: "Que signifie « cat » ?", options: ["Chat", "Chien", "Oiseau"], answer: 0 },
+  { id: "aliments-anglais", title: "Nommer des aliments en anglais", summary: "Reconnaître quelques mots pour parler de nourriture.", explanation: "Le vocabulaire des aliments sert à comprendre un menu et à exprimer une préférence. Apple signifie pomme et bread signifie pain.", example: "I eat an apple.", question: "Que signifie « bread » ?", options: ["Pain", "Lait", "Pomme"], answer: 0 },
+  { id: "gouts-anglais", title: "Exprimer ses goûts avec « like »", summary: "Dire simplement ce que l’on aime ou n’aime pas.", explanation: "Like signifie aimer. On peut dire « I like… » pour parler de ses goûts et « I don’t like… » pour exprimer le contraire.", example: "I like music.", question: "Que signifie « I like apples » ?", options: ["J’aime les pommes.", "Je vois des pommes.", "Je mange toujours des pommes."], answer: 0 },
+  { id: "capacites-anglais", title: "Dire ce que l’on sait faire", summary: "Utiliser « can » pour exprimer une capacité.", explanation: "Can signifie pouvoir ou savoir faire. Il est suivi directement d’un verbe à sa forme simple.", example: "I can swim.", question: "Que signifie « I can swim » ?", options: ["Je sais nager.", "Je mange du poisson.", "Je vais à la piscine demain."], answer: 0 },
+  { id: "verbe-be-anglais", title: "Découvrir le verbe « be »", summary: "Choisir am, is ou are pour parler de soi et des autres.", explanation: "Le verbe be signifie être. On dit I am, you are et he or she is ; la forme dépend de la personne.", example: "I am eight years old.", question: "Complète : « I ___ happy. »", options: ["am", "is", "are"], answer: 0 },
+  { id: "actions-habitudes-anglais", title: "Parler de ses habitudes en anglais", summary: "Utiliser le présent simple pour parler d’une activité régulière.", explanation: "Le présent simple permet de parler d’habitudes. Avec I, you, we et they, le verbe garde généralement sa forme simple.", example: "I play after school.", question: "Complète : « I ___ football on Saturday. »", options: ["play", "plays", "playing"], answer: 0 },
+  { id: "prepositions-place-anglais", title: "Situer un objet en anglais", summary: "Employer des mots de position comme « in », « on » et « under ».", explanation: "In signifie dans, on signifie sur et under signifie sous. Ces mots permettent de préciser où se trouve un objet.", example: "The book is on the table.", question: "Que signifie « under » ?", options: ["Sous", "Sur", "Dans"], answer: 0 }
+];
+
 const supplementaryTopicBanks = {
   mathematiques: [
     { id: "calcul-fraction", title: "Calculer avec des fractions", summary: "Additionner des fractions de même dénominateur.", explanation: "Quand les dénominateurs sont identiques, les fractions représentent des parts de même taille. On additionne les numérateurs et on conserve le dénominateur.", example: "2/7 + 3/7 = 5/7.", question: "Combien font 2/9 + 4/9 ?", options: ["6/9", "6/18", "2/9"], answer: 0 },
@@ -263,6 +281,13 @@ const fivePerSubjectPrimaryTopics = {
     { id: "symetrie-axiale", title: "Découvrir la symétrie", summary: "Repérer deux formes placées de part et d’autre d’un axe.", explanation: "Dans une symétrie axiale, les deux parties se correspondent de chaque côté d’un axe. Les points correspondants sont à la même distance de cet axe.", example: "Un papillon peut présenter deux ailes disposées de façon symétrique.", question: "Comment appelle-t-on la ligne qui sépare deux parties symétriques ?", options: ["L’axe de symétrie", "La diagonale du cercle", "La ligne de mesure"], answer: 0 },
     { id: "coordonnees-quadrillage", title: "Se déplacer sur un quadrillage", summary: "Utiliser des repères pour localiser une case ou un point.", explanation: "Un quadrillage aide à décrire une position ou un déplacement. Repère d’abord la ligne et la colonne, puis suis les directions indiquées.", example: "Dans un quadrillage nommé par lettres et nombres, B3 désigne une case précise.", question: "Que permettent les coordonnées d’un quadrillage ?", options: ["De repérer une position", "De mesurer une masse", "De donner une date"], answer: 0 }
   ],
+  anglais: [
+    { id: "saisons-anglais", title: "Nommer les saisons en anglais", summary: "Reconnaître les quatre saisons et les associer à quelques indices.", explanation: "Spring signifie printemps, summer été, autumn automne et winter hiver. Ces mots permettent de parler du calendrier et du temps qu’il fait.", example: "Winter is cold.", question: "Que signifie « summer » ?", options: ["Été", "Hiver", "Printemps"], answer: 0 },
+    { id: "vetements-anglais", title: "Nommer des vêtements en anglais", summary: "Apprendre des mots pour décrire les vêtements.", explanation: "Les vêtements se nomment avec des mots comme coat pour manteau, shoes pour chaussures et hat pour chapeau.", example: "My coat is blue.", question: "Que signifie « shoes » ?", options: ["Chaussures", "Chaussettes", "Manteau"], answer: 0 },
+    { id: "parties-corps-anglais", title: "Nommer quelques parties du corps", summary: "Utiliser des mots anglais pour décrire le corps.", explanation: "Head signifie tête, hand signifie main et foot signifie pied. Ces mots peuvent être utilisés dans des consignes simples.", example: "Touch your head.", question: "Que signifie « hand » ?", options: ["Main", "Tête", "Pied"], answer: 0 },
+    { id: "questions-anglais-primaire", title: "Poser une question simple en anglais", summary: "Employer une question courte pour demander le nom d’un objet.", explanation: "« What is it? » signifie « Qu’est-ce que c’est ? ». On peut répondre avec « It is… » suivi du nom de l’objet.", example: "What is it? It is a book.", question: "Que signifie « What is it? » ?", options: ["Qu’est-ce que c’est ?", "Où est-il ?", "Qui est-ce ?"], answer: 0 },
+    { id: "consignes-anglais", title: "Comprendre des consignes en anglais", summary: "Reconnaître quelques verbes utiles pour agir en classe.", explanation: "Listen signifie écouter, look signifie regarder et stand up signifie se lever. Les gestes peuvent aider à comprendre une consigne nouvelle.", example: "Listen and repeat.", question: "Que signifie « sit down » ?", options: ["Assieds-toi", "Lève-toi", "Écris"], answer: 0 }
+  ],
   francais: [
     { id: "pluriel-noms", title: "Former le pluriel des noms", summary: "Observer la terminaison d’un nom pour écrire le pluriel.", explanation: "En français, on ajoute souvent un s au nom pour former le pluriel. Certains noms ont une terminaison particulière qu’il faut apprendre et vérifier.", example: "Un livre devient des livres.", question: "Quel pluriel complète « deux ___ » ?", options: ["chats", "chat", "chate"], answer: 0 },
     { id: "pronoms-personnels", title: "Remplacer un nom par un pronom", summary: "Éviter les répétitions en choisissant le pronom adapté.", explanation: "Un pronom peut remplacer un nom ou un groupe nominal. Il faut choisir sa forme selon la personne, le genre et le nombre.", example: "« Lina prend son sac. Elle part. » Le pronom elle remplace Lina.", question: "Quel pronom peut remplacer « les enfants » ?", options: ["Ils", "Elle", "Je"], answer: 0 },
@@ -382,11 +407,11 @@ const courseLevelGuidance = {
 };
 
 const targetSubjectsByLevel = {
-  cp: ["histoire"],
-  ce1: ["histoire"],
-  ce2: ["histoire"],
-  cm1: ["histoire"],
-  cm2: ["histoire"],
+  cp: ["histoire", "anglais"],
+  ce1: ["histoire", "anglais"],
+  ce2: ["histoire", "anglais"],
+  cm1: ["histoire", "anglais"],
+  cm2: ["histoire", "anglais"],
   "6e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
   "5e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
   "4e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
@@ -403,6 +428,14 @@ const additionalSubjectsByLevel = {
   ce2: ["mathematiques", "francais", "histoire"],
   cm1: ["mathematiques", "francais", "histoire"],
   cm2: ["mathematiques", "francais", "histoire"]
+};
+const fivePerSubjectSubjectsByLevel = {
+  ...additionalSubjectsByLevel,
+  cp: ["mathematiques", "francais", "histoire", "anglais"],
+  ce1: ["mathematiques", "francais", "histoire", "anglais"],
+  ce2: ["mathematiques", "francais", "histoire", "anglais"],
+  cm1: ["mathematiques", "francais", "histoire", "anglais"],
+  cm2: ["mathematiques", "francais", "histoire", "anglais"]
 };
 const additionalCourseLessons = [];
 const additionalCourseSubjectIcons = {
@@ -458,7 +491,7 @@ Object.entries(additionalSubjectsByLevel).forEach(([level, subjects], levelIndex
 window.additionalCourseLessons = additionalCourseLessons;
 
 const fivePerSubjectCourseLessons = [];
-Object.entries(additionalSubjectsByLevel).forEach(([level, subjects]) => {
+Object.entries(fivePerSubjectSubjectsByLevel).forEach(([level, subjects]) => {
   subjects.forEach((subject) => {
     const topicBank = primaryLevels.has(level)
       ? fivePerSubjectPrimaryTopics[subject]
@@ -519,6 +552,8 @@ for (const [level, subjects] of Object.entries(targetSubjectsByLevel)) {
   for (const subject of subjects) {
     const topicBank = subject === "histoire" && ["cp", "ce1", "ce2", "cm1", "cm2"].includes(level)
       ? primaryHistoryTopics
+      : subject === "anglais" && primaryLevels.has(level)
+        ? primaryEnglishTopics
       : supplementaryTopicBanks[subject];
     if (!topicBank) {
       throw new Error(`Missing course topics: ${level}/${subject}`);
