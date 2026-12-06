@@ -2,7 +2,38 @@ window.primaryFrenchLessons = [
   {
     id: "phrases-simples-complexes", subject: "francais", icon: "Aa", sourceTitle: "Phrases simples et complexes",
     levels: {
-      cp: { title: "Construire une phrase", summary: "Ordonner des mots pour raconter une idée complète.", explanation: "Une phrase dit quelque chose que l’on peut comprendre. À l’oral, dis toute ton idée ; à l’écrit, sépare les mots et ajoute un point.", example: "Mila joue dans le jardin.", question: "Quelle suite de mots forme une phrase ?", options: ["Le chat dort.", "Chat le.", "Dort le dans."], answer: 0 },
+      cp: {
+        title: "Construire une phrase",
+        summary: "Ordonner des mots pour raconter une idée complète.",
+        explanation: "Une phrase dit quelque chose que l’on peut comprendre. À l’oral, dis toute ton idée ; à l’écrit, sépare les mots et ajoute un point.",
+        example: "Mila joue dans le jardin.",
+        question: "Quelle suite de mots forme une phrase ?",
+        options: ["Le chat dort.", "Chat le.", "Dort le dans."],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Dire une idée complète",
+            body: "Une phrase permet de comprendre de qui ou de quoi l’on parle et ce qui se passe. Lis-la à voix haute : si l’idée paraît incomplète, vérifie l’ordre des mots.",
+            example: "« Le chat dort. » nous apprend qui agit et ce qu’il fait."
+          },
+          {
+            title: "Séparer les mots",
+            body: "À l’écrit, laisse un espace entre les mots. Une suite de lettres collées ou placées au hasard devient difficile à lire.",
+            example: "Écris « Mila joue » en deux mots, et non « Milajoue »."
+          },
+          {
+            title: "Marquer le début et la fin",
+            body: "Commence une phrase par une majuscule et termine-la par un signe adapté. Le point convient à une information simple.",
+            example: "Mila joue dans le jardin."
+          }
+        ],
+        methodSteps: [
+          ["Je dis mon idée", "Dis la phrase entière à voix haute et vérifie qu’on la comprend."],
+          ["Je range les mots", "Place les mots dans l’ordre et sépare-les avec des espaces."],
+          ["Je relis", "Ajoute une majuscule au début et un signe à la fin."]
+        ],
+        practiceInstructions: "Avec les mots « petit », « dort », « le », « chien », construis une phrase. Recopie-la en séparant les mots, puis ajoute la majuscule et le point. Change ensuite « dort » en « joue » et lis les deux phrases."
+      },
       ce1: { title: "Repérer le verbe dans la phrase", summary: "Comprendre qu’une phrase simple s’organise autour d’un verbe.", explanation: "Une phrase simple contient généralement un verbe conjugué. Cherche le mot qui indique ce que fait le sujet.", example: "Les enfants chantent : « chantent » est le verbe.", question: "Quel est le verbe dans « Le chien aboie » ?", options: ["aboie", "chien", "le"], answer: 0 },
       ce2: { title: "Distinguer une ou plusieurs actions", summary: "Repérer les verbes conjugués pour compter les propositions.", explanation: "Une phrase avec un verbe conjugué est simple. Une phrase qui en contient plusieurs peut réunir plusieurs actions.", example: "Le soleil se lève et les oiseaux chantent : deux verbes.", question: "Combien de verbes conjugués dans « Lila lit et Tom dessine » ?", options: ["2", "1", "3"], answer: 0 },
       cm1: { title: "Découvrir phrase simple et complexe", summary: "Distinguer phrase simple et phrase complexe en repérant les verbes.", explanation: "Une phrase simple contient un seul verbe conjugué. Une phrase complexe en contient plusieurs, souvent reliés par un mot comme « et », « quand » ou « parce que ».", example: "Quand il pleut, nous restons à l’intérieur : deux verbes conjugués.", question: "Cette phrase est-elle simple ou complexe : « Je ferme la porte et je pars » ?", options: ["Complexe", "Simple", "Ce n’est pas une phrase"], answer: 0 }
@@ -39,8 +70,70 @@ window.primaryFrenchLessons = [
     id: "conjugaison-genre-nombre", subject: "francais", icon: "→", sourceTitle: "Conjugaison : genre et nombre",
     levels: {
       cp: { title: "Changer le sujet et dire l’action", summary: "Observer que le verbe change quand on parle de je, tu ou nous.", explanation: "À l’oral, le verbe ne se dit pas toujours pareil selon la personne qui fait l’action. Écoute les formes et répète-les.", example: "Je joue ; nous jouons.", question: "Complète : « Nous ___ » (chanter).", options: ["chantons", "chante", "chantes"], answer: 0 },
-      ce1: { title: "Accorder le verbe avec le sujet", summary: "Choisir la forme du verbe selon le sujet singulier ou pluriel.", explanation: "Le sujet indique qui fait l’action. Remplace-le par un pronom pour choisir la forme du verbe ; observe d’abord les changements de personne et de nombre.", example: "Léo chante ; les enfants chantent.", question: "Complète : « Les chats ___ » (dormir).", options: ["dorment", "dort", "dors"], answer: 0 },
-      ce2: { title: "Repérer le sujet et accorder le verbe", summary: "Accorder le verbe avec un sujet au singulier ou au pluriel.", explanation: "Cherche le sujet en demandant « Qui est-ce qui… ? ». Le verbe s’accorde avec ce sujet en personne et en nombre, même si d’autres mots sont entre les deux.", example: "Les petits oiseaux chantent.", question: "Complète : « Ma sœur et moi ___ » (jouer).", options: ["jouons", "joue", "jouent"], answer: 0 },
+      ce1: {
+        title: "Accorder le verbe avec le sujet",
+        summary: "Choisir la forme du verbe selon le sujet singulier ou pluriel.",
+        explanation: "Le sujet indique qui fait l’action. Remplace-le par un pronom pour choisir la forme du verbe ; observe d’abord les changements de personne et de nombre.",
+        example: "Léo chante ; les enfants chantent.",
+        question: "Complète : « Les chats ___ » (dormir).",
+        options: ["dorment", "dort", "dors"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Trouver qui fait l’action",
+            body: "Le sujet commande la forme du verbe. Pour le repérer, demande « Qui est-ce qui… ? » puis remplace le groupe trouvé par un pronom.",
+            example: "Dans « Les enfants chantent », qui chante ? Les enfants ; on peut dire « ils chantent »."
+          },
+          {
+            title: "Observer le nombre",
+            body: "Un sujet singulier désigne une personne ou une chose ; un sujet pluriel en désigne plusieurs. Le verbe change souvent à l’écrit même si certaines formes se prononcent pareil.",
+            example: "« Le chat dort » mais « les chats dorment » : le sujet pluriel entraîne la terminaison -ent."
+          },
+          {
+            title: "Ne pas confondre sujet et mot voisin",
+            body: "Le sujet peut être séparé du verbe par d’autres mots. C’est le sujet qui commande l’accord, pas le nom le plus proche.",
+            example: "Dans « Les chats de ma voisine dorment », le sujet est « les chats », même si « voisine » est plus proche du verbe."
+          }
+        ],
+        methodSteps: [
+          ["Je cherche", "Pose « Qui est-ce qui fait l’action ? » pour trouver le sujet complet."],
+          ["Je remplace", "Remplace le sujet par il, elle, ils ou elles pour entendre le nombre."],
+          ["J’accorde", "Choisis la forme du verbe qui correspond au sujet et relis la phrase."]
+        ],
+        practiceInstructions: "Complète « Le chien ___ » et « Les chiens ___ » avec le verbe « courir ». Entoure le sujet dans chaque phrase, puis explique pourquoi le verbe ne s’écrit pas de la même façon."
+      },
+      ce2: {
+        title: "Repérer le sujet et accorder le verbe",
+        summary: "Accorder le verbe avec un sujet au singulier ou au pluriel.",
+        explanation: "Cherche le sujet en demandant « Qui est-ce qui… ? ». Le verbe s’accorde avec ce sujet en personne et en nombre, même si d’autres mots sont entre les deux.",
+        example: "Les petits oiseaux chantent.",
+        question: "Complète : « Ma sœur et moi ___ » (jouer).",
+        options: ["jouons", "joue", "jouent"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Repérer le sujet complet",
+            body: "Le sujet peut être un nom, un pronom ou plusieurs mots. Pour le trouver, repère d’abord le verbe puis demande qui fait l’action.",
+            example: "Dans « Les petits oiseaux chantent », le groupe sujet entier est « les petits oiseaux »."
+          },
+          {
+            title: "Accorder malgré les mots intercalés",
+            body: "Des compléments peuvent séparer le sujet du verbe. Ignore-les provisoirement pour déterminer la personne et le nombre du sujet.",
+            example: "Dans « Le panier de pommes tombe », c’est « le panier » qui tombe : le verbe reste au singulier."
+          },
+          {
+            title: "Comprendre les sujets réunis",
+            body: "Deux sujets reliés par « et » forment généralement un sujet pluriel. Avec « moi », on emploie souvent la forme « nous ».",
+            example: "« Ma sœur et moi jouons » peut se remplacer par « nous jouons »."
+          }
+        ],
+        methodSteps: [
+          ["Je repère le verbe", "Cherche le mot qui indique l’action ou l’état."],
+          ["Je trouve le sujet", "Pose la question « Qui est-ce qui… ? » et garde tout le groupe sujet."],
+          ["Je vérifie l’accord", "Remplace le sujet par un pronom et contrôle la terminaison du verbe."]
+        ],
+        practiceInstructions: "Dans « Les élèves de la classe préparent une affiche », souligne le verbe et entoure le sujet complet. Remplace ce sujet par « ils », puis transforme la phrase pour parler d’un seul élève et vérifie l’accord."
+      },
       cm1: { title: "Accorder le verbe et observer le participe passé", summary: "Trouver le sujet, choisir la bonne personne et observer l’accord avec être au passé composé.", explanation: "Le verbe conjugué s’accorde avec son sujet en personne et en nombre, pas en genre. Au passé composé avec être, le participe passé s’accorde aussi en genre et en nombre avec le sujet.", example: "Les filles sont arrivées : « sont » suit le sujet pluriel et « arrivées » s’accorde avec elles.", question: "Dans « Les élèves de la classe réussissent », quel groupe est le sujet ?", options: ["Les élèves de la classe", "la classe", "réussissent"], answer: 0 }
     }
   },

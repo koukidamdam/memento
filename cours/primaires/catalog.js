@@ -80,7 +80,7 @@
       type.textContent = "Leçon adaptée + exercice";
       const time = document.createElement("span");
       time.className = "read-time";
-      time.textContent = "5 min";
+      time.textContent = "15 min";
       bottom.append(type, time);
 
       card.append(top, details, bottom);

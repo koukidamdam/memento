@@ -43,7 +43,66 @@ const supplementaryTopicBanks = {
     { id: "equation-lineaire", title: "Résoudre une équation simple", summary: "Isoler l’inconnue en conservant l’égalité.", explanation: "Une équation reste équivalente si l’on effectue la même opération des deux côtés. On cherche à isoler l’inconnue, puis on vérifie la solution.", example: "x + 5 = 12 donne x = 7.", question: "Quelle valeur vérifie 3x = 21 ?", options: ["7", "18", "24"], answer: 0 },
     { id: "fonction-affine", title: "Lire une fonction affine", summary: "Calculer l’image d’un nombre par une expression ax + b.", explanation: "Une fonction affine s’écrit f(x) = ax + b. Pour trouver une image, on remplace x par la valeur demandée puis on calcule.", example: "Pour f(x) = 2x + 1, f(3) = 7.", question: "Pour f(x) = 3x + 2, quelle est l’image de 2 ?", options: ["8", "7", "5"], answer: 0 },
     { id: "statistiques-moyenne", title: "Calculer une moyenne", summary: "Résumer une série de valeurs par une valeur moyenne.", explanation: "Pour calculer la moyenne simple, on additionne les valeurs et on divise par leur nombre. Il faut vérifier que toutes les données ont le même rôle.", example: "La moyenne de 4, 6 et 8 est 18 ÷ 3 = 6.", question: "Quelle est la moyenne de 3, 5 et 10 ?", options: ["6", "18", "5"], answer: 0 },
-    { id: "probabilite", title: "Comprendre une probabilité", summary: "Exprimer la chance qu’un événement se produise.", explanation: "Une probabilité est comprise entre 0 et 1. Dans une expérience à issues équiprobables, elle se calcule en divisant le nombre d’issues favorables par le nombre total d’issues.", example: "Avec un dé équilibré, la probabilité d’obtenir 6 est 1/6.", question: "Quelle est la probabilité de tirer pile avec une pièce équilibrée ?", options: ["1/2", "1/4", "1"], answer: 0 }
+    {
+      id: "probabilite",
+      title: "Comprendre une probabilité",
+      summary: "Décrire les résultats possibles et calculer la chance d’un événement.",
+      explanation: "Une expérience aléatoire produit un résultat qu’on ne peut pas prévoir avec certitude. La liste de tous les résultats possibles forme l’univers ; un événement regroupe les résultats qui répondent à une condition. Quand toutes les issues ont la même chance, la probabilité est le nombre d’issues favorables divisé par le nombre total d’issues. Elle est comprise entre 0 et 1.",
+      methodIntroduction: "Commence par lister les issues possibles. Identifie celles qui réalisent l’événement, puis compare leur nombre au nombre total d’issues.",
+      quizIntroduction: "Ces dix questions portent sur les issues, les événements et le calcul de probabilités.",
+      reminder: "Si les issues sont équiprobables : probabilité = issues favorables ÷ issues totales. Une probabilité vaut toujours entre 0 et 1.",
+      example: "Sur un dé équilibré, trois faces sur six sont paires : P(nombre pair) = 3/6 = 1/2.",
+      question: "Quelle est la probabilité de tirer pile avec une pièce équilibrée ?",
+      options: ["1/2", "1/4", "1"],
+      answer: 0,
+      studyNotes: [
+        {
+          title: "Distinguer issue et événement",
+          body: "Une issue est un résultat précis. Un événement peut réunir plusieurs issues, par exemple « obtenir un nombre pair » avec un dé.",
+          example: "Pour un dé, les issues sont 1, 2, 3, 4, 5 et 6 ; l’événement « pair » contient 2, 4 et 6."
+        },
+        {
+          title: "Utiliser la formule",
+          body: "Dans une expérience où chaque issue a la même chance, divise le nombre d’issues favorables par le nombre total d’issues.",
+          example: "Obtenir un multiple de 3 avec un dé : 2 issues favorables (3 et 6) sur 6, donc 2/6 = 1/3."
+        },
+        {
+          title: "Interpréter une probabilité",
+          body: "Une probabilité de 0 signifie que l’événement est impossible ; une probabilité de 1 signifie qu’il est certain. Plus la valeur est proche de 1, plus l’événement a de chances de se produire.",
+          example: "Obtenir 8 avec un dé classique a une probabilité de 0 ; obtenir un nombre de 1 à 6 a une probabilité de 1."
+        }
+      ],
+      methodSteps: [
+        ["Je recense", "Écris toutes les issues possibles et vérifie que la liste est complète."],
+        ["Je sélectionne", "Compte seulement les issues qui réalisent l’événement demandé."],
+        ["Je calcule et j’interprète", "Divise les cas favorables par le total, simplifie la fraction puis vérifie qu’elle est entre 0 et 1."]
+      ],
+      relatedTopics: [
+        {
+          title: "Fractions",
+          summary: "Une probabilité simple s’écrit souvent sous forme de fraction.",
+          example: "3 issues favorables sur 6 donnent 3/6, soit 1/2."
+        },
+        {
+          title: "Fréquences expérimentales",
+          summary: "Répéter une expérience permet de comparer les résultats observés à la probabilité théorique.",
+          example: "Sur 100 lancers d’une pièce équilibrée, le nombre de piles peut être proche de 50 sans être exactement égal à 50."
+        }
+      ],
+      practiceInstructions: "Avec un dé équilibré, calcule la probabilité d’obtenir un nombre supérieur à 4, puis celle d’obtenir un nombre inférieur à 7. Écris les deux fractions, simplifie-les et explique pourquoi la seconde probabilité vaut 1.",
+      quizQuestions: [
+        { question: "Que désigne une issue ?", options: ["Un résultat possible", "La règle du jeu", "Le nombre de joueurs"], answer: 0 },
+        { question: "Quelle formule convient lorsque les issues sont équiprobables ?", options: ["Favorables ÷ total", "Total ÷ favorables", "Favorables + total"], answer: 0 },
+        { question: "Quelle est la probabilité d’un événement impossible ?", options: ["0", "1", "1/2"], answer: 0 },
+        { question: "Quelle est la probabilité d’un événement certain ?", options: ["1", "0", "1/6"], answer: 0 },
+        { question: "Sur un dé équilibré, quelle est la probabilité d’obtenir un nombre pair ?", options: ["3/6 = 1/2", "1/6", "6/3"], answer: 0 },
+        { question: "Sur un dé équilibré, quelle est la probabilité d’obtenir 6 ?", options: ["1/6", "3/6", "6/6"], answer: 0 },
+        { question: "Un sac contient 3 jetons rouges et 2 bleus. Quelle est la probabilité de tirer rouge ?", options: ["3/5", "2/5", "3/2"], answer: 0 },
+        { question: "Quelle est la probabilité d’obtenir un nombre inférieur à 7 avec un dé classique ?", options: ["1", "0", "1/6"], answer: 0 },
+        { question: "Sur un dé, quelles issues réalisent l’événement « multiple de 3 » ?", options: ["3 et 6", "2 et 4", "1 et 5"], answer: 0 },
+        { question: "Quelle fraction est égale à 1/2 ?", options: ["3/6", "2/3", "1/3"], answer: 0 }
+      ]
+    }
   ],
   francais: [
     { id: "accord-participe-passe", title: "Accorder le participe passé", summary: "Repérer l’auxiliaire et appliquer la règle d’accord adaptée.", explanation: "Avec l’auxiliaire être, le participe passé s’accorde généralement avec le sujet. Avec avoir, il s’accorde avec le COD seulement si celui-ci est placé avant le verbe.", example: "Elles sont arrivées ; les lettres que j’ai écrites.", question: "Complète : « Elles sont ___ tôt. » (arriver)", options: ["arrivées", "arrivé", "arrivés"], answer: 0 },
@@ -282,7 +341,63 @@ const fivePerSubjectPrimaryTopics = {
     { id: "coordonnees-quadrillage", title: "Se déplacer sur un quadrillage", summary: "Utiliser des repères pour localiser une case ou un point.", explanation: "Un quadrillage aide à décrire une position ou un déplacement. Repère d’abord la ligne et la colonne, puis suis les directions indiquées.", example: "Dans un quadrillage nommé par lettres et nombres, B3 désigne une case précise.", question: "Que permettent les coordonnées d’un quadrillage ?", options: ["De repérer une position", "De mesurer une masse", "De donner une date"], answer: 0 }
   ],
   anglais: [
-    { id: "saisons-anglais", title: "Nommer les saisons en anglais", summary: "Reconnaître les quatre saisons et les associer à quelques indices.", explanation: "Spring signifie printemps, summer été, autumn automne et winter hiver. Ces mots permettent de parler du calendrier et du temps qu’il fait.", example: "Winter is cold.", question: "Que signifie « summer » ?", options: ["Été", "Hiver", "Printemps"], answer: 0 },
+    {
+      id: "saisons-anglais",
+      title: "Nommer les saisons en anglais",
+      summary: "Reconnaître les quatre saisons et les associer à quelques indices.",
+      explanation: "Les saisons se disent spring (printemps), summer (été), autumn (automne) et winter (hiver). En anglais américain, on entend aussi fall pour parler de l’automne. Pour situer une saison, on utilise in : in spring signifie « au printemps ». On peut ensuite ajouter une phrase sur la météo, comme It is cold (« Il fait froid »).",
+      example: "In winter, it is cold.",
+      question: "Que signifie « summer » ?",
+      options: ["Été", "Hiver", "Printemps"],
+      answer: 0,
+      studyNotes: [
+        {
+          title: "Les quatre noms à connaître",
+          body: "Spring veut dire printemps, summer veut dire été, autumn veut dire automne et winter veut dire hiver. Fall est un autre mot courant pour autumn, surtout en anglais américain.",
+          example: "spring → printemps ; fall → automne"
+        },
+        {
+          title: "Associer une saison à un indice",
+          body: "Les indices aident à retrouver la saison : les fleurs poussent au printemps, les journées sont souvent chaudes en été, les feuilles tombent en automne et il fait souvent froid en hiver.",
+          example: "In autumn, leaves fall. → En automne, les feuilles tombent."
+        },
+        {
+          title: "Construire une phrase",
+          body: "Pour parler d’une saison, commence par in suivi du nom de la saison. Pour décrire le temps, ajoute it is puis un mot comme cold (froid), hot (chaud) ou sunny (ensoleillé).",
+          example: "In summer, it is sunny. → En été, il y a du soleil."
+        }
+      ],
+      methodSteps: [
+        ["Je repère l’indice", "Cherche un mot sur la température, les fleurs ou les feuilles pour reconnaître la saison."],
+        ["Je choisis le mot anglais", "Associe l’indice à spring, summer, autumn (ou fall) ou winter."],
+        ["Je vérifie la phrase", "Relis le début in + saison, puis vérifie que le mot de météo correspond à l’indice."]
+      ],
+      relatedTopics: [
+        {
+          title: "Décrire la météo",
+          summary: "Associer un temps à une saison avec des mots comme cold, hot, rainy et sunny.",
+          example: "It is rainy. → Il pleut."
+        },
+        {
+          title: "Se repérer dans le calendrier",
+          summary: "Relier les saisons aux mois de l’année pour dire quand un événement se passe.",
+          example: "July is in summer. → Juillet est en été."
+        }
+      ],
+      practiceInstructions: "Sans regarder le cours, récite les quatre saisons en anglais. Puis choisis deux saisons et écris une phrase avec in + saison et un indice météo. Pour finir, traduis tes phrases en français et vérifie que chaque indice correspond bien à la saison.",
+      quizQuestions: [
+        { question: "Que signifie « summer » ?", options: ["Été", "Hiver", "Printemps"], answer: 0 },
+        { question: "Quelle saison vient après winter ?", options: ["Autumn", "Spring", "Summer"], answer: 1 },
+        { question: "Que signifie « autumn » ?", options: ["Hiver", "Printemps", "Automne"], answer: 2 },
+        { question: "Quelle saison est souvent froide ?", options: ["Winter", "Summer", "Spring"], answer: 0 },
+        { question: "Quel mot anglais signifie « printemps » ?", options: ["Summer", "Winter", "Spring"], answer: 2 },
+        { question: "Complète : « Flowers grow in ___ ».", options: ["winter", "spring", "autumn"], answer: 1 },
+        { question: "Que signifie « In summer, it is sunny » ?", options: ["En été, il y a du soleil.", "En hiver, il pleut.", "Au printemps, il fait froid."], answer: 0 },
+        { question: "Quelle phrase dit « Il fait froid en hiver » ?", options: ["Summer is sunny.", "In spring, flowers grow.", "In winter, it is cold."], answer: 2 },
+        { question: "Quel autre mot peut désigner l’automne en anglais ?", options: ["Spring", "Fall", "Winter"], answer: 1 },
+        { question: "En quelle saison les feuilles tombent-elles souvent ?", options: ["Summer", "Spring", "Autumn"], answer: 2 }
+      ]
+    },
     { id: "vetements-anglais", title: "Nommer des vêtements en anglais", summary: "Apprendre des mots pour décrire les vêtements.", explanation: "Les vêtements se nomment avec des mots comme coat pour manteau, shoes pour chaussures et hat pour chapeau.", example: "My coat is blue.", question: "Que signifie « shoes » ?", options: ["Chaussures", "Chaussettes", "Manteau"], answer: 0 },
     { id: "parties-corps-anglais", title: "Nommer quelques parties du corps", summary: "Utiliser des mots anglais pour décrire le corps.", explanation: "Head signifie tête, hand signifie main et foot signifie pied. Ces mots peuvent être utilisés dans des consignes simples.", example: "Touch your head.", question: "Que signifie « hand » ?", options: ["Main", "Tête", "Pied"], answer: 0 },
     { id: "questions-anglais-primaire", title: "Poser une question simple en anglais", summary: "Employer une question courte pour demander le nom d’un objet.", explanation: "« What is it? » signifie « Qu’est-ce que c’est ? ». On peut répondre avec « It is… » suivi du nom de l’objet.", example: "What is it? It is a book.", question: "Que signifie « What is it? » ?", options: ["Qu’est-ce que c’est ?", "Où est-il ?", "Qui est-ce ?"], answer: 0 },

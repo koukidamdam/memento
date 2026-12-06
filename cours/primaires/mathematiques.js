@@ -57,8 +57,70 @@ window.primaryMathLessons = [
     id: "multiplication", subject: "mathematiques", icon: "×", sourceTitle: "La multiplication",
     levels: {
       cp: { title: "Compter des groupes égaux", summary: "Découvrir la multiplication avec des collections de même taille.", explanation: "Quand plusieurs groupes ont le même nombre d’objets, on peut additionner ce nombre plusieurs fois. C’est la première idée de la multiplication.", example: "3 assiettes de 2 pommes : 2 + 2 + 2 = 6 pommes.", question: "Combien font 2 groupes de 3 ?", options: ["6", "5", "8"], answer: 0 },
-      ce1: { title: "Apprendre les tables", summary: "Mémoriser les tables et multiplier un nombre par un chiffre.", explanation: "La multiplication compte des groupes égaux. Les tables permettent de retrouver rapidement les produits.", example: "4 × 3, c’est 3 + 3 + 3 + 3 = 12.", question: "Combien font 5 × 2 ?", options: ["10", "7", "12"], answer: 0 },
-      ce2: { title: "Multiplier un nombre par un chiffre", summary: "Poser une multiplication et réutiliser les tables.", explanation: "Multiplie les unités, puis les dizaines et les centaines. Pense à reporter les dizaines obtenues dans la colonne suivante.", example: "23 × 3 = 69.", question: "Combien font 12 × 4 ?", options: ["48", "42", "36"], answer: 0 },
+      ce1: {
+        title: "Apprendre les tables",
+        summary: "Mémoriser les tables et multiplier un nombre par un chiffre.",
+        explanation: "La multiplication compte des groupes égaux. Les tables permettent de retrouver rapidement les produits.",
+        example: "4 × 3, c’est 3 + 3 + 3 + 3 = 12.",
+        question: "Combien font 5 × 2 ?",
+        options: ["10", "7", "12"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Comprendre les groupes égaux",
+            body: "Multiplier, c’est réunir plusieurs groupes qui contiennent la même quantité. Le premier facteur indique le nombre de groupes et le second leur quantité.",
+            example: "4 × 3 peut représenter 4 sacs avec 3 billes dans chacun : 3 + 3 + 3 + 3 = 12 billes."
+          },
+          {
+            title: "Choisir une stratégie de calcul",
+            body: "Tu peux retrouver un produit avec une table connue, une addition répétée ou un produit proche. Vérifie que tu as compté le bon nombre de groupes.",
+            example: "Pour 6 × 4, double 3 × 4 : 12 + 12 = 24."
+          },
+          {
+            title: "Vérifier le sens du résultat",
+            body: "Le produit doit être plus grand que la quantité d’un seul groupe si tu as plusieurs groupes non vides. Relis l’énoncé pour préciser l’unité.",
+            example: "5 boîtes de 2 crayons représentent 10 crayons, et non 10 boîtes."
+          }
+        ],
+        methodSteps: [
+          ["Je repère", "Compte les groupes et relève le nombre d’objets dans chaque groupe."],
+          ["Je calcule", "Choisis la table, l’addition répétée ou un produit connu pour trouver le total."],
+          ["Je réponds", "Écris le résultat avec l’unité et vérifie qu’il correspond à la situation."]
+        ],
+        practiceInstructions: "Dessine 3 groupes de 4 points. Écris l’addition répétée puis la multiplication correspondante. Recommence avec 5 groupes de 2 et explique comment tu peux retrouver ce produit sans recompter chaque point."
+      },
+      ce2: {
+        title: "Multiplier un nombre par un chiffre",
+        summary: "Poser une multiplication et réutiliser les tables.",
+        explanation: "Multiplie les unités, puis les dizaines et les centaines. Pense à reporter les dizaines obtenues dans la colonne suivante.",
+        example: "23 × 3 = 69.",
+        question: "Combien font 12 × 4 ?",
+        options: ["48", "42", "36"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Décomposer pour comprendre",
+            body: "On peut séparer un nombre en dizaines et unités, multiplier chaque partie, puis additionner les produits. Cette méthode explique la multiplication posée.",
+            example: "23 × 3 = (20 × 3) + (3 × 3) = 60 + 9 = 69."
+          },
+          {
+            title: "Poser le calcul",
+            body: "Écris les chiffres en colonnes et commence par les unités. Si un produit dépasse 9, conserve les unités et reporte les dizaines dans la colonne suivante.",
+            example: "Pour 28 × 3, 3 × 8 = 24 : écris 4 unités et reporte 2 dizaines avant de calculer 3 × 2 dizaines."
+          },
+          {
+            title: "Estimer avant de valider",
+            body: "Arrondis le nombre pour prévoir un ordre de grandeur. Si le résultat posé est très différent, vérifie les retenues et les colonnes.",
+            example: "28 × 3 est proche de 30 × 3, donc le résultat doit être proche de 90."
+          }
+        ],
+        methodSteps: [
+          ["Je prépare", "Aligne les unités et estime le résultat avec un nombre rond."],
+          ["Je multiplie", "Calcule colonne par colonne et reporte les dizaines sans oublier leur valeur."],
+          ["Je contrôle", "Compare le résultat à ton estimation et vérifie avec une décomposition."]
+        ],
+        practiceInstructions: "Calcule 26 × 3 en décomposant 26 en 20 + 6, puis pose le même calcul. Compare les deux résultats. Enfin, estime 39 × 4 avec 40 × 4 pour vérifier que ton résultat est plausible."
+      },
       cm1: { title: "Poser des multiplications", summary: "Multiplier des nombres entiers et vérifier l’ordre de grandeur.", explanation: "Décompose les nombres ou pose la multiplication en lignes. Pour un produit de deux nombres à plusieurs chiffres, calcule les produits partiels puis additionne-les.", example: "24 × 3 = 72.", question: "Combien font 14 × 3 ?", options: ["42", "36", "48"], answer: 0 }
     }
   },
@@ -66,8 +128,70 @@ window.primaryMathLessons = [
     id: "division", subject: "mathematiques", icon: "÷", sourceTitle: "La division",
     levels: {
       cp: { title: "Partager équitablement", summary: "Découvrir la division en distribuant des objets à parts égales.", explanation: "Partager, c’est donner la même quantité à chacun. Distribue un objet à la fois et vérifie que tout le monde en a autant.", example: "6 cubes partagés entre 2 enfants : 3 cubes chacun.", question: "8 jetons partagés entre 2 enfants donnent…", options: ["4 chacun", "3 chacun", "5 chacun"], answer: 0 },
-      ce1: { title: "Partager en groupes égaux", summary: "Trouver combien d’objets reçoit chacun dans un partage.", explanation: "Pour partager une quantité, distribue-la en parts égales. La multiplication peut aider à vérifier le partage.", example: "12 cartes entre 3 joueurs : 4 cartes chacun.", question: "10 billes partagées entre 5 enfants : combien chacun ?", options: ["2", "3", "5"], answer: 0 },
-      ce2: { title: "Découvrir la division avec reste", summary: "Partager, former des groupes et repérer ce qui reste.", explanation: "On peut former le plus possible de groupes égaux. S’il reste des objets, le reste doit être plus petit que le nombre d’objets par groupe.", example: "14 objets en groupes de 4 : 3 groupes et 2 objets restent.", question: "17 partagé en groupes de 5 donne…", options: ["3 groupes et 2 restent", "2 groupes et 7 restent", "4 groupes et 3 restent"], answer: 0 },
+      ce1: {
+        title: "Partager en groupes égaux",
+        summary: "Trouver combien d’objets reçoit chacun dans un partage.",
+        explanation: "Pour partager une quantité, distribue-la en parts égales. La multiplication peut aider à vérifier le partage.",
+        example: "12 cartes entre 3 joueurs : 4 cartes chacun.",
+        question: "10 billes partagées entre 5 enfants : combien chacun ?",
+        options: ["2", "3", "5"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Partager ou former des groupes",
+            body: "La division répond à deux questions proches : combien reçoit chacun quand on partage, ou combien de groupes peut-on former avec une quantité donnée ?",
+            example: "12 cartes partagées entre 3 joueurs donnent 4 cartes par joueur ; 12 cartes rangées par paquets de 3 font 4 paquets."
+          },
+          {
+            title: "Utiliser la multiplication pour vérifier",
+            body: "Cherche le nombre qui, multiplié par le nombre de parts ou la taille des groupes, redonne la quantité de départ.",
+            example: "12 ÷ 3 = 4 car 3 × 4 = 12."
+          },
+          {
+            title: "Garder le contexte",
+            body: "La réponse doit préciser ce que l’on compte : personnes, objets par personne ou nombre de paquets. Un dessin peut aider à ne pas inverser ces rôles.",
+            example: "Dans 12 cartes pour 3 joueurs, 4 est le nombre de cartes par joueur."
+          }
+        ],
+        methodSteps: [
+          ["Je représente", "Dessine les objets et le nombre de personnes ou de groupes."],
+          ["Je partage", "Distribue ou regroupe jusqu’à ce que les parts soient égales."],
+          ["Je vérifie", "Multiplie le nombre de parts par leur taille pour retrouver le total."]
+        ],
+        practiceInstructions: "Partage 15 jetons entre 3 enfants en dessinant une distribution équitable. Écris la division et la multiplication qui vérifie le résultat. Puis explique ce qui changerait si tu devais former des groupes de 3 jetons."
+      },
+      ce2: {
+        title: "Découvrir la division avec reste",
+        summary: "Partager, former des groupes et repérer ce qui reste.",
+        explanation: "On peut former le plus possible de groupes égaux. S’il reste des objets, le reste doit être plus petit que le nombre d’objets par groupe.",
+        example: "14 objets en groupes de 4 : 3 groupes et 2 objets restent.",
+        question: "17 partagé en groupes de 5 donne…",
+        options: ["3 groupes et 2 restent", "2 groupes et 7 restent", "4 groupes et 3 restent"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Lire quotient et reste",
+            body: "Dans une division avec reste, le quotient indique le nombre de groupes complets et le reste indique les objets qui ne peuvent pas former un groupe supplémentaire.",
+            example: "14 objets en groupes de 4 donnent 3 groupes complets et 2 objets restants."
+          },
+          {
+            title: "Vérifier la division",
+            body: "Multiplie le diviseur par le quotient puis ajoute le reste : tu dois retrouver le dividende. Le reste doit toujours être plus petit que le diviseur.",
+            example: "14 = 4 × 3 + 2, et 2 est plus petit que 4."
+          },
+          {
+            title: "Interpréter selon le problème",
+            body: "Selon la question, le reste peut être laissé de côté, nécessiter un groupe supplémentaire ou être partagé autrement. Relis ce que l’on cherche avant de conclure.",
+            example: "Pour transporter 14 personnes dans des véhicules de 4 places, 3 véhicules ne suffisent pas : il en faut 4."
+          }
+        ],
+        methodSteps: [
+          ["Je forme", "Cherche le plus grand nombre de groupes complets sans dépasser le total."],
+          ["Je calcule", "Écris le quotient et le reste en vérifiant que le reste est plus petit que le diviseur."],
+          ["Je conclus", "Utilise la question pour décider comment interpréter les objets restants."]
+        ],
+        practiceInstructions: "Répartis 23 cartes en paquets de 5. Donne le nombre de paquets complets et le reste, puis vérifie avec une multiplication. Compare ensuite avec une situation où chaque élève doit recevoir au moins une carte : le reste change-t-il la réponse ?"
+      },
       cm1: { title: "Poser une division entière", summary: "Calculer un quotient et un reste, puis vérifier par multiplication.", explanation: "La division cherche combien de fois le diviseur tient dans le dividende. Vérifie : diviseur × quotient + reste = dividende.", example: "17 ÷ 5 = 3 reste 2, car 5 × 3 + 2 = 17.", question: "23 ÷ 4 donne…", options: ["5 reste 3", "4 reste 7", "6 reste 1"], answer: 0 }
     }
   },
@@ -159,6 +283,129 @@ window.primaryMathLessons = [
       ce1: { title: "Comparer nombres et prix", summary: "Comparer des nombres entiers et des montants familiers.", explanation: "Pour les nombres entiers, compare les centaines puis les dizaines et les unités. Pour des prix simples, compte d’abord les euros.", example: "450 > 405, car 5 dizaines est supérieur à 0 dizaine.", question: "Quel nombre est le plus grand ?", options: ["620", "602", "260"], answer: 0 },
       ce2: { title: "Comparer entiers et dixièmes", summary: "Ranger les nombres entiers et comparer des mesures décimales simples.", explanation: "Compare les entiers par rang. Pour les mesures avec des dixièmes, compare d’abord le nombre d’unités puis les parts.", example: "2 unités et 5 dixièmes est plus grand que 2 unités et 3 dixièmes.", question: "Quelle quantité est la plus grande ?", options: ["3 unités", "2 unités et 9 dixièmes", "2 unités"], answer: 0 },
       cm1: { title: "Comparer entiers et décimaux", summary: "Choisir les signes <, >, = et ranger les nombres.", explanation: "Pour les entiers, compare le nombre de chiffres et leur valeur. Pour les décimaux, compare les parties entières puis les chiffres après la virgule.", example: "4,6 > 4,35, car 4,60 > 4,35.", question: "Quel nombre est le plus grand ?", options: ["5,2", "5,12", "4,99"], answer: 0 }
+    }
+  },
+  {
+    id: "probabilites-simples-primaire", subject: "mathematiques", icon: "1/2", sourceTitle: "Probabilités",
+    levels: {
+      cm1: {
+        title: "Découvrir le hasard et les probabilités",
+        summary: "Repérer les résultats possibles et comparer les chances.",
+        explanation: "Une expérience est aléatoire lorsque son résultat dépend du hasard, comme tirer un jeton sans regarder. Chaque résultat possible est une issue. Un événement impossible ne peut pas arriver ; un événement certain arrive à chaque fois. Si les issues ont toutes la même chance, on compare les issues favorables au nombre total d’issues.",
+        methodIntroduction: "Pour comparer des chances, commence par recenser les résultats possibles. Compte ensuite ceux qui répondent à la question et compare-les au nombre total.",
+        quizIntroduction: "Ces dix questions portent sur les issues, les événements certains ou impossibles et la comparaison des chances.",
+        reminder: "Une expérience aléatoire a plusieurs issues possibles. Un événement certain arrive toujours ; un événement impossible n’arrive jamais.",
+        example: "Dans un sac de 4 jetons, 2 sont rouges et 2 bleus : il y a 2 chances sur 4 de tirer rouge.",
+        question: "Dans un sac avec 2 jetons rouges et 2 bleus, combien y a-t-il de chances sur 4 de tirer rouge ?",
+        options: ["2 chances sur 4", "1 chance sur 4", "4 chances sur 4"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Décrire les résultats possibles",
+            body: "Avant de jouer, liste ce qui peut arriver. Pour un lancer de pièce, les issues sont pile et face. Pour un dé classique, les issues sont 1, 2, 3, 4, 5 et 6.",
+            example: "Lancer une pièce → 2 issues possibles : pile ou face."
+          },
+          {
+            title: "Distinguer possible, certain et impossible",
+            body: "Un événement possible peut arriver sans être garanti. Un événement certain arrive toujours ; un événement impossible ne peut jamais arriver.",
+            example: "Obtenir un nombre de 1 à 6 avec un dé est certain ; obtenir 8 est impossible."
+          },
+          {
+            title: "Comparer les chances",
+            body: "Quand les objets sont mélangés et ont tous la même chance d’être tirés, compte les objets qui conviennent puis compare-les au nombre total.",
+            example: "2 jetons rouges parmi 4 jetons donnent 2 chances sur 4 de tirer rouge."
+          }
+        ],
+        methodSteps: [
+          ["Je liste les issues", "Écris ou dessine tous les résultats possibles sans en oublier."],
+          ["Je compte les cas favorables", "Entoure les résultats qui correspondent à l’événement demandé."],
+          ["Je compare", "Compare les cas favorables au total et vérifie si l’événement est possible, certain ou impossible."]
+        ],
+        relatedTopics: [
+          {
+            title: "Partager en parts égales",
+            summary: "Une chance sur deux correspond à une part sur deux parts de même taille.",
+            example: "2 jetons rouges sur 4 représentent la moitié des jetons."
+          },
+          {
+            title: "Lire un tableau de résultats",
+            summary: "Un tableau aide à organiser les résultats obtenus après plusieurs essais.",
+            example: "Après 10 lancers, note séparément le nombre de piles et de faces."
+          }
+        ],
+        practiceInstructions: "Dessine un sac avec 3 jetons verts et 1 jeton jaune. Sans regarder, quelle couleur a le plus de chances de sortir ? Combien y a-t-il de chances sur 4 d’obtenir chaque couleur ? Explique comment tu as compté.",
+        quizQuestions: [
+          { question: "Combien d’issues a un lancer de pièce ?", options: ["2", "4", "6"], answer: 0 },
+          { question: "Quelle est la probabilité d’un événement impossible ?", options: ["0", "1", "2"], answer: 0 },
+          { question: "Quelle est la probabilité d’un événement certain ?", options: ["1", "0", "1/2"], answer: 0 },
+          { question: "Dans un sac de 4 jetons dont 2 rouges, combien de chances sur 4 de tirer rouge ?", options: ["2 sur 4", "1 sur 4", "4 sur 4"], answer: 0 },
+          { question: "Dans un sac de 4 jetons dont 1 jaune, combien de chances sur 4 de tirer jaune ?", options: ["1 sur 4", "2 sur 4", "4 sur 4"], answer: 0 },
+          { question: "Il y a 3 jetons rouges et 1 bleu. Quelle couleur a le plus de chances de sortir ?", options: ["Rouge", "Bleu", "Autant les deux"], answer: 0 },
+          { question: "Combien d’issues différentes a un lancer de dé classique ?", options: ["6", "2", "12"], answer: 0 },
+          { question: "Avec un dé classique, obtenir un nombre inférieur à 7 est…", options: ["Certain", "Impossible", "Rare mais possible"], answer: 0 },
+          { question: "Si aucun jeton d’un sac n’est jaune, tirer un jeton jaune est…", options: ["Impossible", "Certain", "Plus probable que rouge"], answer: 0 },
+          { question: "Un sac contient 2 jetons rouges et 2 bleus. Les chances de tirer rouge ou bleu sont…", options: ["Égales", "Toujours plus grandes pour rouge", "Toujours plus grandes pour bleu"], answer: 0 }
+        ]
+      },
+      cm2: {
+        title: "Calculer une probabilité simple",
+        summary: "Calculer la chance d’un événement quand les issues sont équiprobables.",
+        explanation: "Dans une expérience aléatoire, on appelle issues les résultats possibles. Lorsque toutes les issues ont la même chance, la probabilité d’un événement est le nombre d’issues favorables divisé par le nombre total d’issues. Elle est comprise entre 0 et 1 : 0 signifie impossible et 1 signifie certain.",
+        methodIntroduction: "Quand toutes les issues ont la même chance, calcule la probabilité en divisant le nombre d’issues favorables par le nombre total d’issues.",
+        quizIntroduction: "Ces dix questions te font calculer et interpréter des probabilités simples.",
+        reminder: "Probabilité = nombre d’issues favorables ÷ nombre total d’issues. Le résultat est toujours compris entre 0 et 1.",
+        example: "Sur un dé équilibré, trois faces sur six sont paires : la probabilité d’obtenir un nombre pair est 3/6, soit 1/2.",
+        question: "Sur un dé équilibré, quelle est la probabilité d’obtenir un nombre pair ?",
+        options: ["3/6, soit 1/2", "1/6", "6/3"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Repérer les issues équiprobables",
+            body: "Des issues sont équiprobables lorsqu’elles ont la même chance de se produire. C’est le cas des faces d’un dé équilibré ou des côtés d’une pièce équilibrée.",
+            example: "Chaque face d’un dé équilibré a une probabilité de 1/6."
+          },
+          {
+            title: "Calculer une probabilité",
+            body: "Compte les issues favorables à l’événement, puis divise ce nombre par le nombre total d’issues. On peut simplifier la fraction obtenue.",
+            example: "Sur un dé, les nombres pairs sont 2, 4 et 6 : 3/6 = 1/2."
+          },
+          {
+            title: "Vérifier le résultat",
+            body: "Une probabilité ne peut pas être négative ni dépasser 1. Une probabilité de 0 correspond à un événement impossible ; une probabilité de 1 correspond à un événement certain.",
+            example: "Obtenir 7 avec un dé classique a une probabilité de 0."
+          }
+        ],
+        methodSteps: [
+          ["Je compte toutes les issues", "Vérifie que la liste des résultats possibles est complète."],
+          ["Je compte les issues favorables", "Garde seulement les résultats qui réalisent l’événement."],
+          ["Je forme et vérifie la fraction", "Écris favorable ÷ total, simplifie si possible et vérifie que le résultat est entre 0 et 1."]
+        ],
+        relatedTopics: [
+          {
+            title: "Écrire une fraction",
+            summary: "Le nombre d’issues favorables se place au numérateur et le nombre total au dénominateur.",
+            example: "3 issues favorables sur 6 donnent 3/6 = 1/2."
+          },
+          {
+            title: "Comparer des fractions",
+            summary: "Des fractions différentes peuvent représenter la même chance.",
+            example: "1/2 et 3/6 représentent la même probabilité."
+          }
+        ],
+        practiceInstructions: "Un sac contient 5 cartes identiques : 2 rouges, 1 bleue et 2 vertes. Calcule la probabilité de tirer une carte bleue, puis une carte qui n’est pas rouge. Écris chaque réponse sous forme de fraction et vérifie qu’elle est comprise entre 0 et 1.",
+        quizQuestions: [
+          { question: "Comment calcule-t-on une probabilité lorsque les issues sont équiprobables ?", options: ["Issues favorables ÷ issues totales", "Issues totales ÷ issues favorables", "Issues favorables + issues totales"], answer: 0 },
+          { question: "Sur un dé équilibré, quelle est la probabilité d’obtenir un nombre pair ?", options: ["3/6, soit 1/2", "1/6", "6/3"], answer: 0 },
+          { question: "Sur un dé équilibré, quelle est la probabilité d’obtenir 6 ?", options: ["1/6", "6/6", "2/6"], answer: 0 },
+          { question: "Un sac contient 3 jetons rouges et 2 bleus. Quelle est la probabilité de tirer rouge ?", options: ["3/5", "2/5", "3/2"], answer: 0 },
+          { question: "Que vaut la probabilité d’un événement impossible ?", options: ["0", "1", "1/2"], answer: 0 },
+          { question: "Que vaut la probabilité d’un événement certain ?", options: ["1", "0", "6"], answer: 0 },
+          { question: "Un sac contient 5 cartes dont 2 bleues. Quelle est la probabilité de tirer bleu ?", options: ["2/5", "5/2", "3/5"], answer: 0 },
+          { question: "Avec un dé classique, quelle est la probabilité d’obtenir 8 ?", options: ["0", "1/6", "1"], answer: 0 },
+          { question: "Sur un dé, quelle est la probabilité d’obtenir un multiple de 3 ?", options: ["2/6, soit 1/3", "1/6", "6/2"], answer: 0 },
+          { question: "Quelle fraction représente la même probabilité que 1/2 ?", options: ["3/6", "2/3", "1/3"], answer: 0 }
+        ]
+      }
     }
   }
 ];

@@ -357,17 +357,35 @@ h2 {
 .coming-label { margin-left: auto; color: var(--green); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
 
 .site-footer {
-  min-height: 77px;
+  min-height: 120px;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  align-items: start;
+  gap: 24px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.72rem;
 }
+
+.footer-branding, .footer-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-navigation { align-items: flex-start; }
+.footer-all-courses { color: var(--green-dark); font-weight: 700; text-decoration: none; }
+.footer-level-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.footer-level-links a { text-decoration: none; }
+.footer-navigation a:hover { color: var(--green-dark); text-decoration: underline; }
 
 .brand-footer { color: var(--ink); font-size: 0.94rem; }
 .brand-footer .brand-mark { width: 26px; height: 26px; font-size: 0.75rem; }
 
 @media (max-width: 760px) {
   .site-header, .site-footer, main { width: min(100% - 36px, 560px); }
+  .site-footer { grid-template-columns: 1fr; gap: 18px; }
   .hero { min-height: auto; grid-template-columns: 1fr; }
   .hero-copy { padding: 59px 0 0; }
   h1 { font-size: clamp(3.5rem, 15vw, 5rem); }

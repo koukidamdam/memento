@@ -74,6 +74,12 @@
 .example-card > strong { color: var(--green-dark); font-family: Manrope, sans-serif; font-size: 1.55rem; letter-spacing: -0.05em; }
 .example-card p { margin: 5px 0 0; color: #5f625b; font-size: 0.79rem; line-height: 1.6; }
 
+.property-list { margin: 18px 0; display: grid; gap: 11px; }
+.property-card { padding: 15px 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); }
+.property-card .example-label { margin-bottom: 6px; }
+.property-card > strong { color: var(--green-dark); font-family: Manrope, "Segoe UI", sans-serif; font-size: 1.05rem; }
+.property-card p { margin: 5px 0 0; color: #5f625b; font-size: 0.78rem; line-height: 1.6; }
+
 .place-table-wrap { overflow-x: auto; }
 .place-table { width: 100%; min-width: 530px; border-collapse: collapse; text-align: center; }
 .place-table caption { margin-bottom: 8px; color: var(--muted); font-size: 0.7rem; text-align: left; }
