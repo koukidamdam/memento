@@ -42,9 +42,102 @@ window.primaryFrenchLessons = [
   {
     id: "majuscules-et-ponctuation", subject: "francais", icon: "?!", sourceTitle: "Les majuscules et la ponctuation",
     levels: {
-      cp: { title: "Commencer et terminer une phrase", summary: "Mettre une majuscule au début et un signe à la fin.", explanation: "Une phrase écrite commence par une majuscule. Elle se termine par un point, un point d’interrogation ou un point d’exclamation.", example: "Où est mon livre ?", question: "Quel signe termine une question ?", options: ["?", ".", ","], answer: 0 },
-      ce1: { title: "Ponctuer des phrases", summary: "Choisir un signe final selon ce que veut dire la phrase.", explanation: "Le point termine une information, le point d’interrogation termine une question et le point d’exclamation marque une émotion ou une insistance.", example: "Comme ce gâteau est bon !", question: "Quel signe convient à « Où vas-tu » ?", options: ["?", ".", "!"], answer: 0 },
-      ce2: { title: "Utiliser la ponctuation du dialogue", summary: "Repérer les signes qui organisent une phrase et un court dialogue.", explanation: "La virgule marque une petite pause, les deux-points annoncent souvent des paroles et les guillemets encadrent des mots rapportés.", example: "Lina dit : « Bonjour ! »", question: "Quel signe annonce ici les paroles de Lina ?", options: [":", "?", ","], answer: 0 },
+      cp: {
+        title: "Commencer et terminer une phrase",
+        summary: "Mettre une majuscule au début et un signe à la fin.",
+        explanation: "Une phrase écrite commence par une majuscule. Elle se termine par un point, un point d’interrogation ou un point d’exclamation.",
+        example: "Où est mon livre ?",
+        question: "Quel signe termine une question ?",
+        options: ["?", ".", ","],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Marquer le début",
+            body: "La majuscule montre où commence une phrase. Elle s’emploie aussi au début d’un prénom et d’un nom de lieu.",
+            example: "Mila joue dehors. Le mot « Mila » commence par une majuscule."
+          },
+          {
+            title: "Choisir le signe final",
+            body: "Le point termine une information, le point d’interrogation une question et le point d’exclamation une émotion ou une surprise.",
+            example: "« Tu viens. » raconte ; « Tu viens ? » demande ; « Tu viens ! » exprime une émotion."
+          },
+          {
+            title: "Faire entendre le sens",
+            body: "Lis la phrase à voix haute et écoute ta voix. Elle aide à choisir le signe, mais le sens de la phrase reste le meilleur indice.",
+            example: "« Quel beau dessin ! » s’exclame : le point d’exclamation convient."
+          }
+        ],
+        methodSteps: [
+          ["Je lis", "Lis la phrase et demande-toi si elle raconte, questionne ou s’exclame."],
+          ["Je ponctue", "Choisis le signe final qui correspond à l’intention."],
+          ["Je vérifie", "Relis en faisant une pause au bon endroit et contrôle la majuscule."]
+        ],
+        practiceInstructions: "Écris une phrase qui raconte quelque chose, une question et une phrase qui exprime la surprise. Ajoute la majuscule et le signe final, puis lis les trois phrases à voix haute pour vérifier leur sens."
+      },
+      ce1: {
+        title: "Ponctuer des phrases",
+        summary: "Choisir un signe final selon ce que veut dire la phrase.",
+        explanation: "Le point termine une information, le point d’interrogation termine une question et le point d’exclamation marque une émotion ou une insistance.",
+        example: "Comme ce gâteau est bon !",
+        question: "Quel signe convient à « Où vas-tu » ?",
+        options: ["?", ".", "!"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Relier ponctuation et intention",
+            body: "Le signe final indique comment comprendre la phrase. Il ne dépend pas seulement de la voix : vérifie si le locuteur donne une information, pose une question ou exprime une émotion.",
+            example: "« Comme ce gâteau est bon ! » exprime une réaction et se termine par un point d’exclamation."
+          },
+          {
+            title: "Reconnaître une question",
+            body: "Une question demande une information et se termine par un point d’interrogation. Les mots interrogatifs comme qui, où, quand ou pourquoi sont des indices.",
+            example: "« Où vas-tu ? » demande un lieu ou une destination."
+          },
+          {
+            title: "Utiliser les signes dans une phrase",
+            body: "Une virgule peut séparer des éléments ou marquer une courte pause. Le point, le point d’interrogation et le point d’exclamation terminent la phrase.",
+            example: "« Dans mon sac, j’ai un livre, une trousse et un cahier. »"
+          }
+        ],
+        methodSteps: [
+          ["Je comprends", "Repère ce que la phrase veut faire : informer, demander ou exprimer une émotion."],
+          ["Je choisis", "Ajoute le signe qui correspond à cette intention."],
+          ["Je relis", "Lis la phrase avec l’intonation adaptée et vérifie que le signe final convient."]
+        ],
+        practiceInstructions: "Ajoute le signe final à ces trois phrases : « Quand part le train », « Le train arrive à midi », « Quelle surprise ». Explique pour chacune si elle informe, demande ou exprime une émotion."
+      },
+      ce2: {
+        title: "Utiliser la ponctuation du dialogue",
+        summary: "Repérer les signes qui organisent une phrase et un court dialogue.",
+        explanation: "La virgule marque une petite pause, les deux-points annoncent souvent des paroles et les guillemets encadrent des mots rapportés.",
+        example: "Lina dit : « Bonjour ! »",
+        question: "Quel signe annonce ici les paroles de Lina ?",
+        options: [":", "?", ","],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Annoncer les paroles",
+            body: "Dans un dialogue, les deux-points peuvent annoncer une citation. Les guillemets encadrent alors les mots prononcés ou rapportés.",
+            example: "Lina dit : « Bonjour ! » Les deux-points annoncent les paroles et les guillemets les entourent."
+          },
+          {
+            title: "Repérer qui parle",
+            body: "Un verbe de parole comme dire, demander ou répondre aide à identifier la personne qui parle et l’intention de sa réplique.",
+            example: "Dans « Tom demande : “Tu viens ?” », le verbe « demande » indique qu’il pose une question."
+          },
+          {
+            title: "Conserver la ponctuation de la réplique",
+            body: "La phrase prononcée garde son signe final à l’intérieur des guillemets. Ce signe montre si la personne questionne, informe ou s’exclame.",
+            example: "« Tu viens ? » conserve son point d’interrogation dans le dialogue."
+          }
+        ],
+        methodSteps: [
+          ["Je repère", "Cherche les verbes de parole et les changements de locuteur."],
+          ["J’encadre", "Place les deux-points et les guillemets pour présenter les paroles rapportées."],
+          ["Je relis", "Vérifie les majuscules et le signe final de chaque réplique."]
+        ],
+        practiceInstructions: "Transforme « Lina demande si Tom vient » en une réplique directe : Lina demande : « … ? » Choisis les paroles de Tom, puis vérifie la place des deux-points, des guillemets et du point d’interrogation."
+      },
       cm1: { title: "Ponctuer des phrases et des dialogues", summary: "Employer majuscules, ponctuation finale et signes de dialogue.", explanation: "La ponctuation aide à comprendre les phrases et les dialogues. Utilise les guillemets ou les tirets selon la présentation du dialogue.", example: "Tom demande : « Tu viens ? »", question: "Quel signe termine la question de Tom ?", options: ["?", ".", ","], answer: 0 }
     }
   },
@@ -61,8 +154,70 @@ window.primaryFrenchLessons = [
     id: "adjectif-qualificatif", subject: "francais", icon: "abc", sourceTitle: "L’adjectif qualificatif",
     levels: {
       cp: { title: "Décrire un nom", summary: "Ajouter un mot qui donne une précision sur une personne ou une chose.", explanation: "Pour mieux faire imaginer un nom, on peut dire sa couleur, sa taille ou son apparence. Ces mots descriptifs préparent l’étude de l’adjectif.", example: "Un ballon rouge : « rouge » décrit le ballon.", question: "Quel mot décrit le ballon dans « un ballon rouge » ?", options: ["rouge", "un", "ballon"], answer: 0 },
-      ce1: { title: "Repérer l’adjectif", summary: "Trouver le mot qui précise le nom dans un groupe de mots.", explanation: "L’adjectif donne une information sur le nom. Il peut être placé avant ou après le nom.", example: "Dans « une petite maison », « petite » précise maison.", question: "Quel est l’adjectif dans « un grand arbre » ?", options: ["grand", "un", "arbre"], answer: 0 },
-      ce2: { title: "Accorder l’adjectif avec le nom", summary: "Observer les accords simples de genre et de nombre.", explanation: "L’adjectif s’accorde avec le nom qu’il précise. Il peut changer au féminin et au pluriel.", example: "un chat noir ; des chattes noires.", question: "Complète : « des fleurs ___ ».", options: ["jaunes", "jaune", "jaunir"], answer: 0 },
+      ce1: {
+        title: "Repérer l’adjectif",
+        summary: "Trouver le mot qui précise le nom dans un groupe de mots.",
+        explanation: "L’adjectif donne une information sur le nom. Il peut être placé avant ou après le nom.",
+        example: "Dans « une petite maison », « petite » précise maison.",
+        question: "Quel est l’adjectif dans « un grand arbre » ?",
+        options: ["grand", "un", "arbre"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Associer l’adjectif à un nom",
+            body: "L’adjectif apporte une précision : couleur, taille, forme ou caractère. Il accompagne un nom et aide à imaginer plus précisément la personne, l’animal ou l’objet.",
+            example: "Dans « un grand arbre », « grand » donne une information sur l’arbre."
+          },
+          {
+            title: "Observer sa place",
+            body: "L’adjectif peut se trouver avant ou après le nom. Pour le repérer, demande quel mot décrit le nom plutôt que de te fier uniquement à sa position.",
+            example: "Dans « une petite maison blanche », « petite » et « blanche » décrivent la maison."
+          },
+          {
+            title: "Vérifier avec une question",
+            body: "Repère d’abord le nom, puis demande « comment est-il ? » ou « comment est-elle ? ». La réponse peut être un adjectif.",
+            example: "Une maison comment ? Petite ou blanche."
+          }
+        ],
+        methodSteps: [
+          ["Je trouve le nom", "Repère la personne, l’animal ou l’objet dont on parle."],
+          ["Je cherche la précision", "Demande quel mot décrit ce nom."],
+          ["Je vérifie", "Relis le groupe de mots en gardant ensemble le nom et l’adjectif."]
+        ],
+        practiceInstructions: "Dans « un vélo rapide et rouge », trouve le nom puis les mots qui le décrivent. Invente ensuite un autre groupe de mots avec le nom « vélo » et deux adjectifs différents."
+      },
+      ce2: {
+        title: "Accorder l’adjectif avec le nom",
+        summary: "Observer les accords simples de genre et de nombre.",
+        explanation: "L’adjectif s’accorde avec le nom qu’il précise. Il peut changer au féminin et au pluriel.",
+        example: "un chat noir ; des chattes noires.",
+        question: "Complète : « des fleurs ___ ».",
+        options: ["jaunes", "jaune", "jaunir"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Identifier le nom auquel il se rapporte",
+            body: "L’adjectif s’accorde avec le nom qu’il décrit, même si un autre mot les sépare. Repère ce nom avant de choisir la terminaison.",
+            example: "Dans « une maison très jolie », l’adjectif « jolie » décrit « maison »."
+          },
+          {
+            title: "Accorder en genre et en nombre",
+            body: "Au féminin, on ajoute souvent un e ; au pluriel, un s apparaît souvent. Ce sont des repères fréquents, mais certains adjectifs ont des formes particulières.",
+            example: "Un chat noir ; une chatte noire ; des chattes noires."
+          },
+          {
+            title: "Vérifier tout le groupe nominal",
+            body: "Relis le déterminant, le nom et l’adjectif ensemble. Ils doivent former un groupe cohérent au singulier ou au pluriel et au masculin ou au féminin.",
+            example: "« des fleurs jaunes » : le déterminant et le nom sont au pluriel, donc l’adjectif prend aussi la marque du pluriel."
+          }
+        ],
+        methodSteps: [
+          ["Je repère", "Trouve l’adjectif puis le nom qu’il précise."],
+          ["J’observe", "Détermine si ce nom est masculin ou féminin, singulier ou pluriel."],
+          ["J’accorde", "Modifie l’adjectif et relis le groupe nominal pour contrôler l’accord."]
+        ],
+        practiceInstructions: "Complète « un manteau ___ » et « des manteaux ___ » avec l’adjectif « chaud ». Puis fais la même chose avec « une écharpe » et « des écharpes ». Explique les changements que tu as écrits."
+      },
       cm1: { title: "Employer et accorder l’adjectif", summary: "Repérer l’adjectif et vérifier son accord avec le nom.", explanation: "L’adjectif apporte une précision au nom et s’accorde en genre et en nombre. Il peut faire partie du groupe nominal ou être relié au nom par un verbe.", example: "Les feuilles deviennent jaunes : « jaunes » s’accorde avec feuilles.", question: "Complète : « une histoire ___ ».", options: ["amusante", "amusants", "amusant"], answer: 0 }
     }
   },

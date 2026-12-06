@@ -39,8 +39,70 @@ window.primaryMathLessons = [
     id: "addition", subject: "mathematiques", icon: "+", sourceTitle: "L’addition",
     levels: {
       cp: { title: "Additionner des petites quantités", summary: "Réunir des objets et calculer des sommes simples.", explanation: "Additionner, c’est réunir deux quantités. Tu peux compter tous les objets ou partir du plus grand nombre et continuer à compter.", example: "4 jetons et 3 jetons font 7 jetons.", question: "Combien font 5 + 2 ?", options: ["7", "6", "8"], answer: 0 },
-      ce1: { title: "Poser des additions", summary: "Additionner des nombres à plusieurs chiffres en alignant les unités.", explanation: "Aligne unités sous unités, dizaines sous dizaines et centaines sous centaines. Quand une colonne dépasse 9, échange 10 unités contre 1 dizaine.", example: "38 + 24 = 62.", question: "Combien font 45 + 20 ?", options: ["65", "55", "75"], answer: 0 },
-      ce2: { title: "Additionner les grands nombres", summary: "Poser et vérifier des additions avec des milliers.", explanation: "Aligne les chiffres selon leur rang et calcule colonne par colonne. Estime le résultat pour vérifier qu’il est raisonnable.", example: "1 250 + 340 = 1 590.", question: "Combien font 600 + 250 ?", options: ["850", "750", "950"], answer: 0 },
+      ce1: {
+        title: "Poser des additions",
+        summary: "Additionner des nombres à plusieurs chiffres en alignant les unités.",
+        explanation: "Aligne unités sous unités, dizaines sous dizaines et centaines sous centaines. Quand une colonne dépasse 9, échange 10 unités contre 1 dizaine.",
+        example: "38 + 24 = 62.",
+        question: "Combien font 45 + 20 ?",
+        options: ["65", "55", "75"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Aligner les rangs",
+            body: "Écris les nombres l’un sous l’autre en plaçant les unités dans la même colonne, puis les dizaines et les centaines. Un bon alignement évite d’ajouter des chiffres de rang différent.",
+            example: "Dans 38 + 24, les 8 et 4 sont les unités ; les 3 et 2 sont les dizaines."
+          },
+          {
+            title: "Comprendre la retenue",
+            body: "Si la somme d’une colonne atteint 10, écris les unités du résultat et transforme les dix unités en une dizaine à ajouter à la colonne suivante.",
+            example: "8 + 4 = 12 : écris 2 unités et reporte 1 dizaine."
+          },
+          {
+            title: "Contrôler la somme",
+            body: "Arrondis les nombres pour prévoir le résultat, puis vérifie avec une soustraction ou en recalculant les colonnes.",
+            example: "38 + 24 est proche de 40 + 20, donc 62 est un résultat plausible."
+          }
+        ],
+        methodSteps: [
+          ["Je pose", "Aligne les chiffres par rang et commence par la colonne des unités."],
+          ["J’additionne", "Calcule chaque colonne et reporte une dizaine si la somme atteint 10."],
+          ["Je vérifie", "Estime le résultat puis contrôle une colonne ou utilise une soustraction."]
+        ],
+        practiceInstructions: "Pose 46 + 27. Écris à côté le calcul des unités et celui des dizaines en montrant la retenue. Vérifie ensuite en retirant 27 à ton résultat."
+      },
+      ce2: {
+        title: "Additionner les grands nombres",
+        summary: "Poser et vérifier des additions avec des milliers.",
+        explanation: "Aligne les chiffres selon leur rang et calcule colonne par colonne. Estime le résultat pour vérifier qu’il est raisonnable.",
+        example: "1 250 + 340 = 1 590.",
+        question: "Combien font 600 + 250 ?",
+        options: ["850", "750", "950"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Repérer les classes",
+            body: "Les grands nombres se lisent par groupes de trois chiffres : unités, milliers, puis millions. Dans une addition posée, chaque chiffre doit rester dans la colonne de son rang.",
+            example: "Dans 1 250 + 340, les centaines sont alignées ensemble, tout comme les dizaines et les unités."
+          },
+          {
+            title: "Additionner avec plusieurs retenues",
+            body: "Calcule de droite à gauche. Une retenue peut se transmettre à la colonne suivante ; ajoute-la avant de terminer cette colonne.",
+            example: "Pour 368 + 457, les unités font 15 : écris 5 et reporte 1 dizaine."
+          },
+          {
+            title: "Estimer et vérifier",
+            body: "Arrondir chaque nombre donne un ordre de grandeur. La somme exacte doit rester proche de cette estimation.",
+            example: "1 250 + 340 est proche de 1 300 + 300, soit environ 1 600."
+          }
+        ],
+        methodSteps: [
+          ["Je prépare", "Aligne les chiffres par rang et arrondis pour prévoir un ordre de grandeur."],
+          ["Je calcule", "Additionne chaque colonne de droite à gauche en transmettant les retenues."],
+          ["Je contrôle", "Compare la somme à l’estimation et vérifie avec une soustraction."]
+        ],
+        practiceInstructions: "Calcule 1 250 + 475 en posant l’opération. Note les retenues au-dessus des colonnes, puis vérifie ton résultat en faisant une estimation avec 1 200 + 500."
+      },
       cm1: { title: "Additionner entiers et décimaux", summary: "Poser des additions et aligner les virgules pour les décimaux.", explanation: "Pour additionner des nombres décimaux, place les virgules l’une sous l’autre. Tu peux compléter avec des zéros puis calculer comme pour les entiers.", example: "2,5 + 1,25 = 3,75.", question: "Combien font 3,2 + 0,5 ?", options: ["3,7", "3,25", "8,2"], answer: 0 }
     }
   },
@@ -48,8 +110,70 @@ window.primaryMathLessons = [
     id: "soustraction", subject: "mathematiques", icon: "−", sourceTitle: "La soustraction",
     levels: {
       cp: { title: "Enlever et comparer", summary: "Résoudre des situations où l’on enlève ou cherche un écart.", explanation: "Soustraire, c’est enlever une quantité ou chercher combien il manque. Tu peux barrer des objets ou compter à partir du plus petit nombre.", example: "8 billes moins 3 billes, il en reste 5.", question: "Combien font 9 − 4 ?", options: ["5", "4", "6"], answer: 0 },
-      ce1: { title: "Poser des soustractions", summary: "Soustraire des nombres à plusieurs chiffres et échanger si besoin.", explanation: "Aligne les chiffres par rang. Si une colonne ne suffit pas, échange une dizaine contre dix unités.", example: "52 − 18 = 34.", question: "Combien font 70 − 20 ?", options: ["50", "60", "40"], answer: 0 },
-      ce2: { title: "Soustraire les grands nombres", summary: "Calculer des différences avec centaines et milliers.", explanation: "Pose les nombres en alignant les rangs, puis vérifie en ajoutant la différence au nombre soustrait.", example: "1 000 − 250 = 750.", question: "Combien font 900 − 300 ?", options: ["600", "500", "700"], answer: 0 },
+      ce1: {
+        title: "Poser des soustractions",
+        summary: "Soustraire des nombres à plusieurs chiffres et échanger si besoin.",
+        explanation: "Aligne les chiffres par rang. Si une colonne ne suffit pas, échange une dizaine contre dix unités.",
+        example: "52 − 18 = 34.",
+        question: "Combien font 70 − 20 ?",
+        options: ["50", "60", "40"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Comprendre ce que l’on cherche",
+            body: "Une soustraction peut représenter une quantité que l’on enlève ou l’écart entre deux quantités. Le contexte aide à choisir le sens du calcul.",
+            example: "Si tu as 52 objets et en donnes 18, 52 − 18 indique combien il en reste."
+          },
+          {
+            title: "Échanger une dizaine",
+            body: "Aligne les unités et les dizaines. Si le chiffre du haut est trop petit dans une colonne, transforme une dizaine en 10 unités avant de soustraire.",
+            example: "Dans 52 − 18, échange une dizaine : 12 unités − 8 unités = 4, puis 4 dizaines − 1 dizaine = 3."
+          },
+          {
+            title: "Vérifier avec l’addition",
+            body: "Ajoute la différence au nombre soustrait. Tu dois retrouver le nombre de départ.",
+            example: "34 + 18 = 52, donc 52 − 18 = 34."
+          }
+        ],
+        methodSteps: [
+          ["Je pose", "Aligne les chiffres par rang et place le plus grand nombre en haut."],
+          ["Je soustrais", "Calcule de droite à gauche et échange une dizaine si nécessaire."],
+          ["Je vérifie", "Ajoute la différence au nombre retiré pour retrouver le total de départ."]
+        ],
+        practiceInstructions: "Pose 62 − 27 en colonnes. Montre l’échange d’une dizaine, puis vérifie ton résultat en calculant la somme du résultat et de 27."
+      },
+      ce2: {
+        title: "Soustraire les grands nombres",
+        summary: "Calculer des différences avec centaines et milliers.",
+        explanation: "Pose les nombres en alignant les rangs, puis vérifie en ajoutant la différence au nombre soustrait.",
+        example: "1 000 − 250 = 750.",
+        question: "Combien font 900 − 300 ?",
+        options: ["600", "500", "700"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Garder les rangs alignés",
+            body: "Écris unités sous unités, dizaines sous dizaines, centaines sous centaines et milliers sous milliers. Ajoute des zéros si cela aide à garder les colonnes visibles.",
+            example: "Pour 1 000 − 250, écris 1 000 au-dessus de 250 et aligne les chiffres à droite."
+          },
+          {
+            title: "Échanger à travers les zéros",
+            body: "Quand une colonne contient zéro, il faut parfois échanger une unité de rang supérieur et la transformer en dix unités du rang inférieur. Poursuis l’échange jusqu’à pouvoir calculer la colonne.",
+            example: "Dans 1 000 − 250, les échanges transforment le millier en centaines, puis en dizaines et unités disponibles."
+          },
+          {
+            title: "Contrôler la différence",
+            body: "Une addition permet de vérifier exactement le calcul. Une estimation permet aussi de repérer une erreur de grandeur.",
+            example: "1 000 − 250 est proche de 1 000 − 300, donc le résultat doit être proche de 700 à 800."
+          }
+        ],
+        methodSteps: [
+          ["Je prépare", "Aligne les rangs et vérifie que le nombre de départ est placé au-dessus."],
+          ["J’échange", "Transforme une unité du rang supérieur si la colonne du haut est trop petite."],
+          ["Je contrôle", "Ajoute le résultat au nombre soustrait et compare à la quantité de départ."]
+        ],
+        practiceInstructions: "Calcule 753 − 286. Montre l’échange nécessaire dans les unités puis dans les dizaines. Vérifie en additionnant 286 au résultat."
+      },
       cm1: { title: "Soustraire entiers et décimaux", summary: "Poser des soustractions et aligner les virgules.", explanation: "Pour les décimaux, aligne les virgules et ajoute des zéros si nécessaire. Vérifie le résultat avec une addition.", example: "5,00 − 1,75 = 3,25.", question: "Combien font 4,8 − 0,3 ?", options: ["4,5", "4,2", "4,11"], answer: 0 }
     }
   },
@@ -199,8 +323,70 @@ window.primaryMathLessons = [
     id: "fractions", subject: "mathematiques", icon: "½", sourceTitle: "Les fractions",
     levels: {
       cp: { title: "Partager en parts égales", summary: "Manipuler des moitiés et des quarts sans notation compliquée.", explanation: "Une part doit être égale aux autres pour représenter un partage équitable. Plie ou dessine une forme pour voir les parts.", example: "En pliant une feuille en deux parts égales, chaque part est une moitié.", question: "Comment obtenir deux moitiés égales ?", options: ["Partager en 2 parts égales", "Partager en 2 parts différentes", "Partager en 3 parts"], answer: 0 },
-      ce1: { title: "Découvrir les fractions usuelles", summary: "Reconnaître la moitié, le tiers et le quart d’une forme ou collection.", explanation: "Le partage doit produire des parts égales. Une moitié vient de deux parts égales, un tiers de trois, un quart de quatre.", example: "Un gâteau partagé en 4 parts égales : une part est un quart.", question: "Un quart correspond à un partage en…", options: ["4 parts égales", "3 parts égales", "2 parts égales"], answer: 0 },
-      ce2: { title: "Lire une fraction simple", summary: "Comprendre le nombre de parts et les parts prises.", explanation: "Dans une fraction, le nombre du bas indique en combien de parts égales l’unité est partagée. Le nombre du haut indique combien de parts on prend.", example: "3/4 signifie 3 parts lorsque l’unité est partagée en 4.", question: "Dans 2/5, en combien de parts égales l’unité est-elle partagée ?", options: ["5", "2", "7"], answer: 0 },
+      ce1: {
+        title: "Découvrir les fractions usuelles",
+        summary: "Reconnaître la moitié, le tiers et le quart d’une forme ou collection.",
+        explanation: "Le partage doit produire des parts égales. Une moitié vient de deux parts égales, un tiers de trois, un quart de quatre.",
+        example: "Un gâteau partagé en 4 parts égales : une part est un quart.",
+        question: "Un quart correspond à un partage en…",
+        options: ["4 parts égales", "3 parts égales", "2 parts égales"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Partager en parts égales",
+            body: "Une fraction représente une ou plusieurs parts d’une unité partagée. Les parts doivent avoir la même taille ; sinon, elles ne représentent pas la même fraction.",
+            example: "Un gâteau coupé en 4 parts égales contient 4 quarts identiques."
+          },
+          {
+            title: "Reconnaître moitié, tiers et quart",
+            body: "Le nom de la fraction indique en combien de parts égales l’unité est partagée : deux pour la moitié, trois pour le tiers et quatre pour le quart.",
+            example: "Une part parmi trois parts égales est un tiers."
+          },
+          {
+            title: "Préciser l’unité",
+            body: "La même fraction peut représenter des quantités différentes si l’unité de départ change. Dis toujours de quelle collection ou de quelle forme tu prends une part.",
+            example: "La moitié d’un petit gâteau est plus petite que la moitié d’un grand gâteau."
+          }
+        ],
+        methodSteps: [
+          ["Je trouve le tout", "Repère la forme ou la collection qui représente une unité complète."],
+          ["Je partage", "Découpe ou dessine le tout en parts de même taille."],
+          ["Je nomme", "Compte les parts égales et indique la fraction demandée."]
+        ],
+        practiceInstructions: "Dessine trois rectangles identiques. Partage le premier en deux parts égales, le deuxième en trois et le troisième en quatre. Colorie une part dans chaque rectangle et écris son nom : moitié, tiers ou quart."
+      },
+      ce2: {
+        title: "Lire une fraction simple",
+        summary: "Comprendre le nombre de parts et les parts prises.",
+        explanation: "Dans une fraction, le nombre du bas indique en combien de parts égales l’unité est partagée. Le nombre du haut indique combien de parts on prend.",
+        example: "3/4 signifie 3 parts lorsque l’unité est partagée en 4.",
+        question: "Dans 2/5, en combien de parts égales l’unité est-elle partagée ?",
+        options: ["5", "2", "7"],
+        answer: 0,
+        studyNotes: [
+          {
+            title: "Lire le numérateur et le dénominateur",
+            body: "Le nombre du bas, le dénominateur, indique le nombre de parts égales dans l’unité. Le nombre du haut, le numérateur, indique combien de parts sont considérées.",
+            example: "Dans 3/4, l’unité est partagée en 4 parts égales et on en prend 3."
+          },
+          {
+            title: "Comparer des fractions de même dénominateur",
+            body: "Si les unités sont identiques et les dénominateurs égaux, les parts ont la même taille. La fraction avec le numérateur le plus grand représente alors la plus grande quantité.",
+            example: "4/5 est plus grand que 2/5 : on prend quatre parts au lieu de deux."
+          },
+          {
+            title: "Représenter pour vérifier",
+            body: "Un dessin en parts égales aide à contrôler la lecture d’une fraction. Il rappelle aussi que le dénominateur ne décrit pas le nombre de parts coloriées.",
+            example: "Pour montrer 2/5, partage une bande en 5 cases identiques et colorie-en 2."
+          }
+        ],
+        methodSteps: [
+          ["Je repère le tout", "Détermine quelle forme ou quantité représente une unité."],
+          ["Je partage", "Divise cette unité en autant de parts égales que l’indique le dénominateur."],
+          ["Je sélectionne", "Compte le nombre de parts indiqué par le numérateur et vérifie avec un dessin."]
+        ],
+        practiceInstructions: "Représente 3/4 d’une bande en la partageant en quatre cases identiques et en coloriant trois cases. Compare ensuite 2/5 et 4/5 avec deux bandes de même longueur, puis explique pourquoi 4/5 est plus grand."
+      },
       cm1: { title: "Comparer et relier les fractions aux décimaux", summary: "Comparer des fractions simples, repérer des équivalences et découvrir les dixièmes décimaux.", explanation: "Pour une même unité, des parts plus nombreuses sont plus petites. Certaines fractions équivalentes représentent la même quantité ; dixièmes et centièmes peuvent aussi s’écrire avec une virgule.", example: "1/2 = 2/4, et 3/10 = 0,3.", question: "Quelle fraction est égale à 1/2 ?", options: ["2/4", "1/4", "3/4"], answer: 0 }
     }
   },
