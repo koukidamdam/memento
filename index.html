@@ -6,7 +6,7 @@
   <meta name="description" content="Mémento, des cours et des exercices classés par année, matière et thème.">
   <meta name="theme-color" content="#f6f5f0">
   <title>Mémento — Les cours à portée de main</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=20261206-2">
 </head>
 <body>
   <header class="site-header">
@@ -569,11 +569,12 @@
   <script src="./cours/primaires/revisions-secondaires.js"></script>
   <script src="./cours/primaires/autres-matieres.js"></script>
   <script src="./cours/primaires/cours-supplementaires.js"></script>
-  <script src="./cours/primaires/cours-minimum.js?v=20261206-3"></script>
-  <script src="./cours/primaires/catalog.js?v=20261206"></script>
+  <script src="./cours/primaires/cours-minimum.js?v=20261213-4"></script>
+  <script src="./cours/primaires/catalog.js?v=20261213-2"></script>
   <script>
     const yearFilter = document.querySelector("#year-filter");
     const subjectFilter = document.querySelector("#subject-filter");
+    const subjectOptions = [...subjectFilter.options].map((option) => option.cloneNode(true));
     const courseCards = [...document.querySelectorAll(".course-card")];
     const emptyState = document.querySelector("#empty-state");
     const courseCount = document.querySelector("#course-count");
@@ -584,10 +585,31 @@
     }
 
     function filterCourses() {
+      const applicableCards = courseCards.filter((card) => {
+        const subjectsForYear = window.schoolSubjectsByLevel[card.dataset.year] || [];
+        return (yearFilter.value === "all" || card.dataset.year === yearFilter.value) &&
+          subjectsForYear.includes(card.dataset.subject);
+      });
+      const availableSubjects = new Set(applicableCards.map((card) => card.dataset.subject));
+      const selectedSubject = subjectFilter.value;
+      while (subjectFilter.options.length) {
+        subjectFilter.remove(0);
+      }
+      for (const option of subjectOptions) {
+        if (option.value === "all" || availableSubjects.has(option.value)) {
+          subjectFilter.add(option.cloneNode(true));
+        }
+      }
+      subjectFilter.value = availableSubjects.has(selectedSubject)
+        ? selectedSubject
+        : "all";
+
       const visibleCount = courseCards.filter((card) => {
         const matchesYear = yearFilter.value === "all" || card.dataset.year === yearFilter.value;
         const matchesSubject = subjectFilter.value === "all" || card.dataset.subject === subjectFilter.value;
-        card.hidden = !(matchesYear && matchesSubject);
+        const subjectsForYear = window.schoolSubjectsByLevel[card.dataset.year] || [];
+        const matchesCurriculum = subjectsForYear.includes(card.dataset.subject);
+        card.hidden = !(matchesYear && matchesSubject && matchesCurriculum);
         return !card.hidden;
       }).length;
 

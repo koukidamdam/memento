@@ -19,7 +19,10 @@ const primaryLevelNames = {
 };
 const courseParameters = new URLSearchParams(window.location.search);
 const selectedLevel = courseParameters.get("classe");
-const selectedLesson = primaryCourseData.find((lesson) => lesson.id === courseParameters.get("notion"));
+const selectedLesson = primaryCourseData.find((lesson) =>
+  lesson.id === courseParameters.get("notion") &&
+  window.schoolSubjectsByLevel[selectedLevel]?.includes(lesson.subject)
+);
 const selectedContent = selectedLesson?.levels[selectedLevel];
 const lessonPage = document.querySelector("#lesson-page");
 

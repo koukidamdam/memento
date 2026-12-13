@@ -28,7 +28,9 @@
   const emptyState = document.querySelector("#empty-state");
 
   for (const lesson of schoolLessons) {
-    const applicableLevels = schoolLevels.filter(([year]) => lesson.levels[year]);
+    const applicableLevels = schoolLevels.filter(([year]) =>
+      lesson.levels[year] && window.schoolSubjectsByLevel[year].includes(lesson.subject)
+    );
     for (const [year, levelName] of applicableLevels) {
       const levelLesson = lesson.levels[year];
       const card = document.createElement("a");
