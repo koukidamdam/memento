@@ -29,7 +29,9 @@
 
   for (const lesson of schoolLessons) {
     const applicableLevels = schoolLevels.filter(([year]) =>
-      lesson.levels[year] && window.schoolSubjectsByLevel[year].includes(lesson.subject)
+      lesson.levels[year] &&
+      window.courseDomainsByLevel[year].includes(lesson.subject) &&
+      window.curriculumSubjectForLevel(year, lesson.subject)
     );
     for (const [year, levelName] of applicableLevels) {
       const levelLesson = lesson.levels[year];
@@ -38,6 +40,7 @@
       card.href = `./cours/primaires/lecon/index.html?classe=${year}&notion=${lesson.id}`;
       card.dataset.year = year;
       card.dataset.subject = lesson.subject;
+      card.dataset.curriculumSubject = window.curriculumSubjectForLevel(year, lesson.subject);
 
       const top = document.createElement("div");
       top.className = "course-card-top";
@@ -68,7 +71,7 @@
         "enseignement-scientifique": "Enseignement scientifique",
         philosophie: "Philosophie"
       }[lesson.subject];
-      category.textContent = `${levelName} / ${subjectName}`;
+      category.textContent = `${levelName} / ${window.courseSubjectLabelForLevel(year, lesson.subject) || subjectName}`;
       const title = document.createElement("h3");
       title.textContent = levelLesson.title;
       const description = document.createElement("p");

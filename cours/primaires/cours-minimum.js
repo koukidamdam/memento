@@ -583,200 +583,275 @@ const courseLevelGuidance = {
   terminale: "Justifie la méthode, interprète les résultats et précise les limites de l’explication."
 };
 
-const primarySchoolSubjects = [
-  "mathematiques", "francais", "histoire", "anglais", "svt",
-  "physique-chimie", "technologie", "geographie", "emc"
-];
-const schoolSubjectsByLevel = {
-  cp: primarySchoolSubjects,
-  ce1: primarySchoolSubjects,
-  ce2: primarySchoolSubjects,
-  cm1: primarySchoolSubjects,
-  cm2: primarySchoolSubjects,
-  "6e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
-  "5e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
-  "4e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
-  "3e": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "technologie", "geographie", "emc"],
-  "2nde": ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "geographie", "emc", "ses"],
-  premiere: ["mathematiques", "francais", "histoire", "anglais", "svt", "physique-chimie", "geographie", "ses", "enseignement-scientifique"],
-  terminale: ["mathematiques", "histoire", "anglais", "svt", "physique-chimie", "geographie", "emc", "ses", "enseignement-scientifique", "philosophie"]
+const curriculumSubjectDomainsByLevel = {
+  cp: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "questionner-monde": ["histoire", "geographie", "svt", "physique-chimie", "technologie"],
+    "langues-vivantes": ["anglais"],
+    emc: ["emc"]
+  },
+  ce1: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "questionner-monde": ["histoire", "geographie", "svt", "physique-chimie", "technologie"],
+    "langues-vivantes": ["anglais"],
+    emc: ["emc"]
+  },
+  ce2: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "questionner-monde": ["histoire", "geographie", "svt", "physique-chimie", "technologie"],
+    "langues-vivantes": ["anglais"],
+    emc: ["emc"]
+  },
+  cm1: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    "sciences-technologie": ["svt", "physique-chimie", "technologie"],
+    emc: ["emc"]
+  },
+  cm2: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    "sciences-technologie": ["svt", "physique-chimie", "technologie"],
+    emc: ["emc"]
+  },
+  "6e": {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    "sciences-technologie": ["svt", "physique-chimie", "technologie"],
+    emc: ["emc"]
+  },
+  "5e": {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    technologie: ["technologie"],
+    emc: ["emc"]
+  },
+  "4e": {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    technologie: ["technologie"],
+    emc: ["emc"]
+  },
+  "3e": {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    technologie: ["technologie"],
+    emc: ["emc"]
+  },
+  "2nde": {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    emc: ["emc"],
+    ses: ["ses"]
+  },
+  premiere: {
+    mathematiques: ["mathematiques"],
+    francais: ["francais"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    emc: ["emc"],
+    ses: ["ses"],
+    "enseignement-scientifique": ["enseignement-scientifique"]
+  },
+  terminale: {
+    mathematiques: ["mathematiques"],
+    "histoire-geographie": ["histoire", "geographie"],
+    "langues-vivantes": ["anglais"],
+    svt: ["svt"],
+    "physique-chimie": ["physique-chimie"],
+    emc: ["emc"],
+    ses: ["ses"],
+    "enseignement-scientifique": ["enseignement-scientifique"],
+    philosophie: ["philosophie"]
+  }
 };
+const curriculumSubjectLabels = {
+  mathematiques: "Mathématiques",
+  francais: "Français",
+  "histoire-geographie": "Histoire-géographie",
+  "langues-vivantes": "Langues vivantes (anglais)",
+  "questionner-monde": "Questionner le monde",
+  "sciences-technologie": "Sciences et technologie",
+  svt: "SVT",
+  "physique-chimie": "Physique-chimie",
+  technologie: "Technologie",
+  emc: "Enseignement moral et civique",
+  ses: "Sciences économiques et sociales",
+  "enseignement-scientifique": "Enseignement scientifique (voie générale)",
+  philosophie: "Philosophie"
+};
+const curriculumDomainLabels = {
+  histoire: "Histoire",
+  geographie: "Géographie",
+  svt: "Vivant et santé",
+  "physique-chimie": "Matière et énergie",
+  technologie: "Objets et systèmes"
+};
+const courseDomainsByLevel = Object.fromEntries(
+  Object.entries(curriculumSubjectDomainsByLevel).map(([level, subjects]) => [
+    level,
+    [...new Set(Object.values(subjects).flat())]
+  ])
+);
+const schoolSubjectsByLevel = Object.fromEntries(
+  Object.entries(curriculumSubjectDomainsByLevel).map(([level, subjects]) => [
+    level,
+    Object.keys(subjects)
+  ])
+);
+
+window.courseDomainsByLevel = courseDomainsByLevel;
 window.schoolSubjectsByLevel = schoolSubjectsByLevel;
-const targetSubjectsByLevel = {
-  ...schoolSubjectsByLevel,
-  cp: ["histoire", "anglais"],
-  ce1: ["histoire", "anglais"],
-  ce2: ["histoire", "anglais"],
-  cm1: ["histoire", "anglais"],
-  cm2: ["histoire", "anglais"]
+window.curriculumSubjectLabels = curriculumSubjectLabels;
+window.curriculumSubjectForLevel = (level, domain) =>
+  Object.entries(curriculumSubjectDomainsByLevel[level] || {})
+    .find(([, domains]) => domains.includes(domain))?.[0] || null;
+window.courseSubjectLabelForLevel = (level, domain) => {
+  const curriculumSubject = window.curriculumSubjectForLevel(level, domain);
+  if (!curriculumSubject) {
+    return null;
+  }
+  const subjectLabel = curriculumSubjectLabels[curriculumSubject];
+  const domains = curriculumSubjectDomainsByLevel[level][curriculumSubject];
+  const domainLabel = curriculumDomainLabels[domain];
+  return domainLabel && domains.length > 1
+    ? `${subjectLabel} · ${domainLabel}`
+    : subjectLabel;
 };
 
-const additionalSubjectsByLevel = {
-  ...targetSubjectsByLevel,
-  cp: ["mathematiques", "francais", "histoire"],
-  ce1: ["mathematiques", "francais", "histoire"],
-  ce2: ["mathematiques", "francais", "histoire"],
-  cm1: ["mathematiques", "francais", "histoire"],
-  cm2: ["mathematiques", "francais", "histoire"]
-};
-const primaryFivePerSubjectSubjects = primarySchoolSubjects;
-const fivePerSubjectSubjectsByLevel = {
-  ...additionalSubjectsByLevel,
-  cp: primaryFivePerSubjectSubjects,
-  ce1: primaryFivePerSubjectSubjects,
-  ce2: primaryFivePerSubjectSubjects,
-  cm1: primaryFivePerSubjectSubjects,
-  cm2: primaryFivePerSubjectSubjects
-};
-const additionalCourseLessons = [];
-const additionalCourseSubjectIcons = {
-  mathematiques: "123",
-  francais: "Aa",
+const curriculumTopicIcons = {
   histoire: "H",
   anglais: "EN",
   svt: "SVT",
   "physique-chimie": "PC",
   technologie: "TECH",
   geographie: "GEO",
-  emc: "EMC",
-  ses: "SES",
-  philosophie: "PHILO",
-  "enseignement-scientifique": "SCI"
+  emc: "EMC"
 };
-const primaryLevels = new Set(["cp", "ce1", "ce2", "cm1", "cm2"]);
-const primaryExpandedQuizSubjects = new Set(["svt", "physique-chimie", "technologie", "geographie", "emc"]);
-
-Object.entries(additionalSubjectsByLevel).forEach(([level, subjects], levelIndex) => {
-  const courseCounts = subjects.map(() => Math.floor(15 / subjects.length));
-  const remainder = 15 % subjects.length;
-  for (let index = 0; index < remainder; index++) {
-    courseCounts[(levelIndex + index) % subjects.length]++;
+const primaryCurriculumTopicBanks = {
+  histoire: [...primaryHistoryTopics, ...fivePerSubjectPrimaryTopics.histoire],
+  anglais: [...primaryEnglishTopics, ...fivePerSubjectPrimaryTopics.anglais],
+  svt: fivePerSubjectPrimaryTopics.svt,
+  "physique-chimie": fivePerSubjectPrimaryTopics["physique-chimie"],
+  technologie: fivePerSubjectPrimaryTopics.technologie,
+  geographie: fivePerSubjectPrimaryTopics.geographie,
+  emc: fivePerSubjectPrimaryTopics.emc
+};
+const primaryCurriculumTopicIdsByLevel = {
+  cp: {
+    histoire: ["traces-passe", "frise-chronologique"],
+    anglais: ["saluer-anglais", "se-presenter-anglais", "nombres-anglais", "couleurs-anglais", "saisons-anglais"],
+    svt: ["svt-vivant", "svt-besoins-plantes"],
+    "physique-chimie": ["pc-materiaux", "pc-etats-matiere"],
+    technologie: ["tech-besoin-objet", "tech-pieces-objet"],
+    geographie: ["geo-plan-classe", "geo-legende-carte"],
+    emc: ["emc-regles-classe", "emc-respect-differences"]
+  },
+  ce1: {
+    histoire: ["ecole-autrefois", "objets-quotidien", "histoire-famille"],
+    anglais: ["objets-classe-anglais", "famille-anglais", "jours-semaine-anglais", "vetements-anglais"],
+    svt: ["svt-cycle-vie", "svt-regimes-alimentaires"],
+    "physique-chimie": ["pc-fonte-glace", "pc-melanges"],
+    technologie: ["tech-choix-materiau", "tech-consignes-ordre"],
+    geographie: ["geo-orienter-carte", "geo-paysages"],
+    emc: ["emc-egalite", "emc-ecouter-debattre"]
+  },
+  ce2: {
+    histoire: ["fetes-reperes", "batiments-temoins", "siecles-dates"],
+    anglais: ["meteo-anglais", "animaux-anglais", "aliments-anglais", "parties-corps-anglais"],
+    svt: ["svt-habitat", "svt-chaine-alimentaire"],
+    "physique-chimie": ["pc-mesurer-volume", "pc-temperature"],
+    technologie: ["tech-algorithme", "tech-capteur-action"],
+    geographie: ["geo-ville-campagne", "geo-eau-paysage"],
+    emc: ["emc-vote-collectif", "emc-solidarite"]
+  },
+  cm1: {
+    histoire: ["prehistoire", "premiers-agriculteurs", "naissance-ecriture", "grece-antique", "rome-antique"],
+    anglais: ["gouts-anglais", "capacites-anglais", "verbe-be-anglais", "questions-anglais-primaire"],
+    svt: ["svt-corps-squelette", "svt-hygiene-sante"],
+    "physique-chimie": ["pc-lumiere-ombre", "pc-vibrations-son"],
+    technologie: ["tech-maquette", "tech-tester-ameliorer"],
+    geographie: ["geo-france-reperes", "geo-continents-oceans"],
+    emc: ["emc-conflit-dialogue", "emc-vie-privee"]
+  },
+  cm2: {
+    histoire: ["christianisme-antique", "seigneurs-paysans", "chateaux-forts", "villes-medievales", "renaissance", "revolution-francaise"],
+    anglais: ["actions-habitudes-anglais", "prepositions-place-anglais", "consignes-anglais"],
+    svt: ["svt-biodiversite", "svt-proteger-milieu"],
+    "physique-chimie": ["pc-aimants", "pc-circuit-simple"],
+    technologie: ["tech-reparer-reutiliser", "tech-cycle-objet"],
+    geographie: ["geo-activites-humaines", "geo-proteger-ressources"],
+    emc: ["emc-symboles", "emc-verifier-info"]
   }
-
-  subjects.forEach((subject, subjectIndex) => {
-    const topicBank = primaryLevels.has(level)
-      ? additionalPrimaryTopicBanks[subject]
-      : additionalSecondaryTopicBanks[subject];
-    const courseCount = courseCounts[subjectIndex];
-    if (!topicBank || topicBank.length < courseCount) {
-      throw new Error(`Not enough additional course topics: ${level}/${subject}`);
-    }
-
-    topicBank.slice(0, courseCount).forEach((topic) => {
-      const content = {
-        ...topic,
-        explanation: `${topic.explanation} ${courseLevelGuidance[level]}`,
-        sourceTitle: topic.title
-      };
-      additionalCourseLessons.push({
-        id: `additional-${level}-${subject}-${topic.id}`,
-        subject,
-        icon: additionalCourseSubjectIcons[subject] || "SCI",
-        sourceTitle: topic.title,
-        levels: { [level]: content },
-        level
-      });
-    });
-  });
-});
-
-window.additionalCourseLessons = additionalCourseLessons;
-
+};
+const minimumSupplementLessons = [];
+const additionalCourseLessons = [];
 const fivePerSubjectCourseLessons = [];
-Object.entries(fivePerSubjectSubjectsByLevel).forEach(([level, subjects]) => {
-  subjects.forEach((subject) => {
-    const topicBank = primaryLevels.has(level)
-      ? fivePerSubjectPrimaryTopics[subject]
-      : fivePerSubjectSecondaryTopics[subject];
-    const topicCount = primaryLevels.has(level) && primaryExpandedQuizSubjects.has(subject) ? 10 : 5;
-    if (!topicBank || topicBank.length < topicCount) {
-      throw new Error(`Not enough course topics: ${level}/${subject}`);
+
+for (const [level, subjects] of Object.entries(primaryCurriculumTopicIdsByLevel)) {
+  for (const [subject, topicIds] of Object.entries(subjects)) {
+    if (!courseDomainsByLevel[level].includes(subject)) {
+      throw new Error(`Course subject is outside the curriculum: ${level}/${subject}`);
     }
 
-    topicBank.slice(0, topicCount).forEach((topic) => {
+    const topicBank = primaryCurriculumTopicBanks[subject];
+    for (const topicId of topicIds) {
+      const topic = topicBank.find((candidate) => candidate.id === topicId);
+      if (!topic) {
+        throw new Error(`Missing curriculum topic: ${level}/${subject}/${topicId}`);
+      }
+
       const content = {
         ...topic,
         explanation: `${topic.explanation} ${courseLevelGuidance[level]}`,
         sourceTitle: topic.title
       };
-      fivePerSubjectCourseLessons.push({
-        id: `five-${level}-${subject}-${topic.id}`,
+      const lesson = {
+        id: `curriculum-${level}-${subject}-${topic.id}`,
         subject,
-        icon: additionalCourseSubjectIcons[subject] || "SCI",
+        icon: curriculumTopicIcons[subject],
         sourceTitle: topic.title,
         levels: { [level]: content },
         level
-      });
-    });
-  });
-});
+      };
+      const lessonBank = ["histoire", "anglais"].includes(subject)
+        ? minimumSupplementLessons
+        : fivePerSubjectCourseLessons;
+      lessonBank.push(lesson);
+    }
+  }
+}
 
+window.minimumSupplementLessons = minimumSupplementLessons;
+window.additionalCourseLessons = additionalCourseLessons;
 window.fivePerSubjectCourseLessons = fivePerSubjectCourseLessons;
-
-const existingSecondaryLessons = [
-  ...window.primaryMathLessons,
-  ...window.primaryFrenchLessons,
-  ...window.primaryHistoryLessons,
-  ...window.secondaryCourseLessons,
-  ...window.otherSecondaryLessons,
-  ...window.extraSecondaryLessons
-];
-const existingCourseCounts = {};
-
-for (const lesson of existingSecondaryLessons) {
-  for (const level of Object.keys(lesson.levels)) {
-    existingCourseCounts[level] ??= {};
-    existingCourseCounts[level][lesson.subject] = (existingCourseCounts[level][lesson.subject] || 0) + 1;
-  }
-}
-
-if (document.querySelector("#course-list")) {
-  for (const card of document.querySelectorAll(".course-card")) {
-    existingCourseCounts[card.dataset.year] ??= {};
-    const subject = card.dataset.subject;
-    existingCourseCounts[card.dataset.year][subject] = (existingCourseCounts[card.dataset.year][subject] || 0) + 1;
-  }
-} else {
-  existingCourseCounts.cm2 = { mathematiques: 18, francais: 21, histoire: 1 };
-}
-
-const addedSecondaryLessons = [];
-for (const [level, subjects] of Object.entries(targetSubjectsByLevel)) {
-  for (const subject of subjects) {
-    const topicBank = subject === "histoire" && ["cp", "ce1", "ce2", "cm1", "cm2"].includes(level)
-      ? primaryHistoryTopics
-      : subject === "anglais" && primaryLevels.has(level)
-        ? primaryEnglishTopics
-      : supplementaryTopicBanks[subject];
-    if (!topicBank) {
-      throw new Error(`Missing course topics: ${level}/${subject}`);
-    }
-
-    const count = existingCourseCounts[level]?.[subject] || 0;
-    const missingCount = Math.max(0, 15 - count);
-    if (topicBank.length < missingCount) {
-      throw new Error(`Not enough course topics: ${level}/${subject}`);
-    }
-
-    topicBank.slice(0, missingCount).forEach((topic) => {
-      const content = {
-        ...topic,
-        explanation: `${topic.explanation} ${courseLevelGuidance[level]}`,
-        sourceTitle: topic.title
-      };
-      addedSecondaryLessons.push({
-        id: `minimum-${level}-${subject}-${topic.id}`,
-        subject,
-        icon: subject === "mathematiques" ? "123" : subject === "francais" ? "Aa" : subject === "histoire" ? "H" : subject === "anglais" ? "EN" : subject === "svt" ? "SVT" : subject === "physique-chimie" ? "PC" : subject === "technologie" ? "TECH" : subject === "geographie" ? "GEO" : subject === "emc" ? "EMC" : subject === "ses" ? "SES" : subject === "philosophie" ? "PHILO" : "SCI",
-        sourceTitle: topic.title,
-        levels: { [level]: content },
-        level
-      });
-    });
-  }
-}
-
-window.minimumSupplementLessons = addedSecondaryLessons;
 window.minimumSupplementRevisionQuestions = {
   mathematiques: [
     { question: "Combien font 18 + 7 ?", options: ["25", "24", "26"], answer: 0 },

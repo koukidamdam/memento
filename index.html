@@ -52,7 +52,10 @@
           <p class="eyebrow">La bibliothèque</p>
           <h2 id="catalog-title">On commence par quoi ?</h2>
         </div>
-        <p class="section-note">Choisis une matière et plonge dans le sujet.</p>
+        <p class="section-note">
+          Cours classés selon les programmes français. Au lycée, les spécialités dépendent du parcours.
+          <a href="https://eduscol.education.gouv.fr/4332/niveaux" target="_blank" rel="noopener">Référentiels officiels sur Éduscol</a>
+        </p>
       </div>
 
       <div class="filters" role="group" aria-label="Filtrer les cours">
@@ -75,18 +78,6 @@
         <label class="filter-label" for="subject-filter">Matière</label>
         <select id="subject-filter">
           <option value="all">Toutes</option>
-          <option value="mathematiques" selected>Mathématiques</option>
-          <option value="francais">Français</option>
-          <option value="histoire">Histoire</option>
-          <option value="anglais">Anglais</option>
-          <option value="svt">SVT</option>
-          <option value="physique-chimie">Physique-chimie</option>
-          <option value="technologie">Technologie</option>
-          <option value="geographie">Géographie</option>
-          <option value="emc">EMC</option>
-          <option value="ses">SES</option>
-          <option value="enseignement-scientifique">Enseignement scientifique</option>
-          <option value="philosophie">Philosophie</option>
         </select>
         <span class="course-count" id="course-count" aria-live="polite">1 913 cours</span>
       </div>
@@ -569,16 +560,27 @@
   <script src="./cours/primaires/revisions-secondaires.js"></script>
   <script src="./cours/primaires/autres-matieres.js"></script>
   <script src="./cours/primaires/cours-supplementaires.js"></script>
-  <script src="./cours/primaires/cours-minimum.js?v=20261213-4"></script>
-  <script src="./cours/primaires/catalog.js?v=20261213-2"></script>
+  <script src="./cours/primaires/cours-minimum.js?v=20261213-6"></script>
+  <script src="./cours/primaires/catalog.js?v=20261213-3"></script>
   <script>
     const yearFilter = document.querySelector("#year-filter");
     const subjectFilter = document.querySelector("#subject-filter");
-    const subjectOptions = [...subjectFilter.options].map((option) => option.cloneNode(true));
+    const subjectOptions = Object.entries(window.curriculumSubjectLabels);
     const courseCards = [...document.querySelectorAll(".course-card")];
     const emptyState = document.querySelector("#empty-state");
     const courseCount = document.querySelector("#course-count");
     const requestedYear = new URLSearchParams(window.location.search).get("classe");
+
+    for (const card of courseCards) {
+      const curriculumSubject = window.curriculumSubjectForLevel(card.dataset.year, card.dataset.subject);
+      card.dataset.curriculumSubject = curriculumSubject || "";
+      const subjectLabel = window.courseSubjectLabelForLevel(card.dataset.year, card.dataset.subject);
+      const category = card.querySelector(".course-category");
+      if (category && subjectLabel) {
+        const levelLabel = [...yearFilter.options].find((option) => option.value === card.dataset.year)?.textContent;
+        category.textContent = `${levelLabel} / ${subjectLabel}`;
+      }
+    }
 
     if ([...yearFilter.options].some((option) => option.value === requestedYear)) {
       yearFilter.value = requestedYear;
@@ -587,17 +589,20 @@
     function filterCourses() {
       const applicableCards = courseCards.filter((card) => {
         const subjectsForYear = window.schoolSubjectsByLevel[card.dataset.year] || [];
+        const domainsForYear = window.courseDomainsByLevel[card.dataset.year] || [];
         return (yearFilter.value === "all" || card.dataset.year === yearFilter.value) &&
-          subjectsForYear.includes(card.dataset.subject);
+          domainsForYear.includes(card.dataset.subject) &&
+          subjectsForYear.includes(card.dataset.curriculumSubject);
       });
-      const availableSubjects = new Set(applicableCards.map((card) => card.dataset.subject));
+      const availableSubjects = new Set(applicableCards.map((card) => card.dataset.curriculumSubject));
       const selectedSubject = subjectFilter.value;
       while (subjectFilter.options.length) {
         subjectFilter.remove(0);
       }
-      for (const option of subjectOptions) {
-        if (option.value === "all" || availableSubjects.has(option.value)) {
-          subjectFilter.add(option.cloneNode(true));
+      subjectFilter.add(new Option("Toutes", "all"));
+      for (const [value, label] of subjectOptions) {
+        if (availableSubjects.has(value)) {
+          subjectFilter.add(new Option(label, value));
         }
       }
       subjectFilter.value = availableSubjects.has(selectedSubject)
@@ -606,9 +611,11 @@
 
       const visibleCount = courseCards.filter((card) => {
         const matchesYear = yearFilter.value === "all" || card.dataset.year === yearFilter.value;
-        const matchesSubject = subjectFilter.value === "all" || card.dataset.subject === subjectFilter.value;
+        const matchesSubject = subjectFilter.value === "all" || card.dataset.curriculumSubject === subjectFilter.value;
         const subjectsForYear = window.schoolSubjectsByLevel[card.dataset.year] || [];
-        const matchesCurriculum = subjectsForYear.includes(card.dataset.subject);
+        const domainsForYear = window.courseDomainsByLevel[card.dataset.year] || [];
+        const matchesCurriculum = domainsForYear.includes(card.dataset.subject) &&
+          subjectsForYear.includes(card.dataset.curriculumSubject);
         card.hidden = !(matchesYear && matchesSubject && matchesCurriculum);
         return !card.hidden;
       }).length;

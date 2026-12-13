@@ -21,7 +21,8 @@ const courseParameters = new URLSearchParams(window.location.search);
 const selectedLevel = courseParameters.get("classe");
 const selectedLesson = primaryCourseData.find((lesson) =>
   lesson.id === courseParameters.get("notion") &&
-  window.schoolSubjectsByLevel[selectedLevel]?.includes(lesson.subject)
+  window.courseDomainsByLevel[selectedLevel]?.includes(lesson.subject) &&
+  window.curriculumSubjectForLevel(selectedLevel, lesson.subject)
 );
 const selectedContent = selectedLesson?.levels[selectedLevel];
 const lessonPage = document.querySelector("#lesson-page");
@@ -49,20 +50,7 @@ if (!selectedContent || !primaryLevelNames[selectedLevel]) {
   throw new Error(`Unknown primary lesson: ${selectedLevel}/${courseParameters.get("notion")}`);
 }
 
-const subjectName = {
-  francais: "Français",
-  mathematiques: "Mathématiques",
-  histoire: "Histoire",
-  anglais: "Anglais",
-  svt: "SVT",
-  "physique-chimie": "Physique-chimie",
-  technologie: "Technologie",
-  geographie: "Géographie",
-  emc: "EMC",
-  ses: "SES",
-  "enseignement-scientifique": "Enseignement scientifique",
-  philosophie: "Philosophie"
-}[selectedLesson.subject];
+const subjectName = window.courseSubjectLabelForLevel(selectedLevel, selectedLesson.subject);
 const title = escapeHtml(selectedContent.title);
 const summary = escapeHtml(selectedContent.summary);
 const explanation = escapeHtml(selectedContent.explanation);
@@ -76,13 +64,14 @@ const uniqueCourseQuestions = [...new Map(
     return [content.question, content];
   })
 ).values()];
-const questions = selectedContent.quizQuestions || [
-  selectedContent,
-  ...uniqueCourseQuestions
-    .filter((item) => item.question !== selectedContent.question)
-    .slice(0, 9)
-];
-if (questions.length !== 10) {
+const questionPool = selectedContent.quizQuestions?.length
+  ? selectedContent.quizQuestions
+  : [
+    selectedContent,
+    ...uniqueCourseQuestions.filter((item) => item.question !== selectedContent.question)
+  ];
+const questions = questionPool.slice(0, 10);
+if (questions.length === 0) {
   throw new Error(`Missing course questions: ${selectedLevel}/${selectedLesson.subject}`);
 }
 const quizMarkup = questions.map((item, index) => {
@@ -187,8 +176,8 @@ const displayedMethodSteps = selectedContent.methodSteps || methodStepsBySubject
 const methodIntroduction = selectedContent.methodIntroduction || methodBySubject[selectedLesson.subject];
 const quizIntroduction = selectedContent.quizIntroduction || (
   selectedContent.quizQuestions
-    ? "Ces dix questions reprennent les notions travaillées dans cette leçon."
-    : "Réponds aux dix questions. Elles portent sur cette leçon et sur d’autres notions de la même matière pour t’aider à réviser et à faire des liens."
+    ? `Ces ${questions.length} questions reprennent les notions travaillées dans cette leçon.`
+    : `Réponds aux ${questions.length} questions. Elles portent sur cette leçon et sur d’autres notions de la même matière pour t’aider à réviser et à faire des liens.`
 );
 const gradeGuidance = {
   cp: "Tu peux dire la réponse à voix haute, montrer les éléments ou dessiner pour t’aider.",
@@ -214,7 +203,7 @@ lessonPage.innerHTML = `
       <p class="eyebrow"><span class="eyebrow-dot"></span> ${primaryLevelNames[selectedLevel]} · ${subjectName}</p>
       <h1>${title}</h1>
       <p class="lesson-intro">${summary}</p>
-      <div class="lesson-tags"><span>Adapté au niveau ${primaryLevelNames[selectedLevel]}</span><span>15 min</span><span>10 questions</span></div>
+      <div class="lesson-tags"><span>Adapté au niveau ${primaryLevelNames[selectedLevel]}</span><span>15 min</span><span>${questions.length} question${questions.length > 1 ? "s" : ""}</span></div>
     </div>
     <div class="number-art">
       <span class="number-art-label">THÈME DU PARCOURS</span>
